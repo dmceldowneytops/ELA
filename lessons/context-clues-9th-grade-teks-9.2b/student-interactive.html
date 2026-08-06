@@ -100,10 +100,12 @@
   }
   .stepper-seg.done { background: var(--success); }
   .stepper-seg.current { background: var(--accent); }
-  .stepper-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .stepper-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .stepper-label { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--ink-soft); }
   .stepper-title { font-weight: 700; font-size: 0.98rem; }
+  .stepper-meta { text-align: right; }
   .stepper-time { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-soft); white-space: nowrap; }
+  .stepper-clues { font-family: var(--font-mono); font-size: 0.72rem; color: var(--success); white-space: nowrap; margin-top: 2px; }
 
   /* ---- Sections ("exhibits") ---- */
   .exhibit { display: none; padding-top: 26px; }
@@ -174,7 +176,7 @@
     color: var(--accent);
     border: 1px solid var(--border);
   }
-  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button:disabled { opacity: 0.55; cursor: default; }
   .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
 
   /* Anchor table (strategy reference, not a quiz) */
@@ -240,11 +242,12 @@
 
   .exit-summary { display: none; }
   .exit-summary.show { display: block; }
-  .seal {
+  .seal, .rank-seal {
     display: inline-block; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em;
-    border: 2px solid var(--danger); color: var(--danger); padding: 6px 12px; border-radius: 4px;
-    transform: rotate(-2deg); text-transform: uppercase;
+    padding: 6px 12px; border-radius: 4px; text-transform: uppercase;
   }
+  .seal { border: 2px solid var(--danger); color: var(--danger); transform: rotate(-2deg); }
+  .rank-seal { border: 2px solid var(--accent); color: var(--accent); margin-left: 10px; }
 
   ul.criteria { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   ul.criteria li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.95rem; }
@@ -278,6 +281,21 @@
   .checklist li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.92rem; }
   .checklist input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent); flex-shrink: 0; }
 
+  /* ---- Goal Check (metacognition checkpoints) ---- */
+  .goal-check {
+    border: 1px dashed var(--accent);
+    background: var(--accent-soft);
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .goal-check-label {
+    font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 6px;
+  }
+  .goal-quote { font-style: italic; color: var(--ink-soft); margin: 4px 0; font-size: 0.88rem; }
+  .goal-status { font-size: 0.8rem; color: var(--success); }
+
   .copy-status { font-size: 0.8rem; color: var(--success); }
 
   #summaryPreview { font-family: var(--font-mono); font-size: 0.8rem; min-height: 220px; white-space: pre-wrap; }
@@ -285,6 +303,7 @@
   @media (max-width: 480px) {
     .banner h1 { font-size: 1.4rem; }
     .exhibit h2 { font-size: 1.25rem; }
+    .stepper-meta { text-align: left; }
   }
 </style>
 
@@ -292,8 +311,8 @@
   <div class="banner-inner">
     <div class="stamp">Case File · English I · TEKS 9.2B</div>
     <h1>Context Clues: The Case of the Unfamiliar Word</h1>
-    <p>Analyze context to distinguish between the denotative and connotative meanings of words. This is a self-paced case — everything you need is right here, no partner required.</p>
-    <p class="banner-note">≈25–30 minutes total, at your own pace.</p>
+    <p>Every sentence in this file is hiding a word you don't know yet — and every one of those words leaves clues. Your job: find them, use them, crack the case.</p>
+    <p class="banner-note">Time to crack it: about 25–30 minutes.</p>
   </div>
 </div>
 
@@ -305,7 +324,10 @@
         <div class="stepper-label" id="stepperLabel">EXHIBIT A</div>
         <div class="stepper-title" id="stepperTitle">Warm-Up: Word Detective</div>
       </div>
-      <div class="stepper-time" id="stepperTime">⏱ suggested 3 min</div>
+      <div class="stepper-meta">
+        <div class="stepper-time" id="stepperTime">⏱ ~3 min</div>
+        <div class="stepper-clues" id="stepperClues">🔍 0 clues found</div>
+      </div>
     </div>
   </div>
 </div>
@@ -315,7 +337,7 @@
   <!-- EXHIBIT A: WARM-UP -->
   <section class="exhibit active" data-phase="0">
     <h2>Exhibit A — Word Detective</h2>
-    <p class="sub">No dictionary. Just clues. You already do this every time you learn a new slang word.</p>
+    <p class="sub">No dictionary allowed. Just clues — and you're already better at this than you think.</p>
     <div class="card">
       <p class="prompt-sentence">"After the marathon, Jayden's legs felt so <mark class="target">leaden</mark> he could barely climb the porch steps."</p>
       <p><strong>Think it through (60 sec):</strong> What do you think <code class="word">leaden</code> means? What in the sentence tells you that?</p>
@@ -332,19 +354,14 @@
   <!-- EXHIBIT B: OBJECTIVE -->
   <section class="exhibit" data-phase="1">
     <h2>Exhibit B — Case Brief</h2>
-    <p class="sub">Today's target, in plain language.</p>
+    <p class="sub">Every detective needs a target. Here's yours.</p>
     <div class="card">
       <p style="font-family:var(--font-display); font-size:1.1rem;">"I can use clues in a sentence to figure out what a tricky word means — and tell the difference between what a word <em>literally</em> says and what it <em>really</em> makes you feel."</p>
     </div>
     <div class="card card-2">
       <p style="margin-top:0;"><strong>I'll know I've got it when I can:</strong></p>
-      <ul class="criteria" id="criteriaList">
-        <li><input type="checkbox" /><span>Use the words and sentences around an unfamiliar word to figure out its meaning.</span></li>
-        <li><input type="checkbox" /><span>Explain the difference between a word's <strong>denotative</strong> (dictionary) meaning and its <strong>connotative</strong> (implied/emotional) meaning.</span></li>
-        <li><input type="checkbox" /><span>Point to the exact words in the text that proved my answer.</span></li>
-        <li><input type="checkbox" /><span>Try each problem myself using evidence from the text — not just a guess — before checking the answer.</span></li>
-      </ul>
-      <p class="progress-note">Check these off as you feel confident — you'll revisit them at the exit ticket.</p>
+      <div id="criteriaBeforeContainer"></div>
+      <p class="progress-note">Check these off as you earn them — you'll come back to this list in your journal.</p>
     </div>
     <div class="card">
       <div class="name-row">
@@ -357,7 +374,7 @@
   <!-- EXHIBIT C: MINI-LESSON / CHUNK -->
   <section class="exhibit" data-phase="2">
     <h2>Exhibit C — How to Crack an Unfamiliar Word</h2>
-    <p class="sub">One strategy. You don't need to memorize any labels — just notice what's around the word.</p>
+    <p class="sub">One strategy, every time you're stuck: read around the word and let the sentence do the talking.</p>
     <div class="card">
       <p style="margin-top:0;"><strong>The strategy:</strong></p>
       <ol style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px;">
@@ -382,7 +399,7 @@
   <!-- EXHIBIT D: CHEW -->
   <section class="exhibit" data-phase="3">
     <h2>Exhibit D — Clue Hunt</h2>
-    <p class="sub">Quick solo rehearsal — no partner needed. Just notice what's doing the work.</p>
+    <p class="sub">Some words in this sentence are just scenery. Others are doing all the work — find the ones that matter.</p>
     <div class="card">
       <p class="prompt-sentence">"Even though the coach's postgame speech was brief, his words were <mark class="target">incendiary</mark> — sparking a shouting match in the locker room that took two assistant coaches to break up."</p>
       <p><strong>Click every phrase below that gives you evidence for what <code class="word">incendiary</code> means:</strong></p>
@@ -394,26 +411,29 @@
         <p><strong>Detective's notes:</strong> <code class="word">Incendiary</code> means likely to provoke anger or outrage. There's no signal word like "means" or "but" — the evidence is in what happens <em>next</em>: words that spark a shouting match serious enough to need two coaches to break it up are clearly provocative. The first phrase (the speech being brief) doesn't tell you anything about the word's meaning — it's just scene-setting.</p>
       </div>
     </div>
+    <div id="goalCheckD"></div>
   </section>
 
   <!-- EXHIBIT E: CHECK -->
   <section class="exhibit" data-phase="4">
     <h2>Exhibit E — Quick Check</h2>
-    <p class="sub">What does the word mean here? Use everything around it.</p>
+    <p class="sub">Three mysteries, three sentences. What's each word really saying?</p>
     <div id="checkItems"></div>
+    <div id="goalCheckE"></div>
   </section>
 
   <!-- EXHIBIT F: GUIDED PRACTICE -->
   <section class="exhibit" data-phase="5">
     <h2>Exhibit F — Guided Casework</h2>
-    <p class="sub">Try each one yourself before picking an answer.</p>
+    <p class="sub">Same job, tougher cases. Read closely before you commit.</p>
     <div id="guidedItems"></div>
+    <div id="goalCheckF"></div>
   </section>
 
   <!-- EXHIBIT G: INDEPENDENT PRACTICE -->
   <section class="exhibit" data-phase="6">
     <h2>Exhibit G — Solo Casework</h2>
-    <p class="sub">Work independently. Check each answer as you go — feedback is instant.</p>
+    <p class="sub">Five more cases — the last two aren't just about meaning. They're about how a word makes you <em>feel</em>.</p>
     <div class="diff-toggle">
       <button id="modeStandard" class="on">Standard</button>
       <button id="modeSupport">Support: word bank + stems</button>
@@ -437,12 +457,17 @@
       </ul>
     </div>
     <div id="independentItems"></div>
+    <div id="goalCheckG"></div>
   </section>
 
   <!-- EXHIBIT H: REFLECTION -->
   <section class="exhibit" data-phase="7">
     <h2>Exhibit H — Detective's Journal</h2>
     <p class="sub">A quick, honest check-in before the case closes.</p>
+    <div class="card card-2">
+      <p style="margin-top:0;"><strong>Revisit your goals from the Case Brief — check off what's true now:</strong></p>
+      <div id="criteriaAfterContainer"></div>
+    </div>
     <div class="card">
       <p><strong>What's one word from today where the context really helped you — and what exactly gave it away?</strong></p>
       <textarea placeholder="The word was... and I could tell because..." id="reflection1"></textarea>
@@ -456,7 +481,7 @@
   <!-- EXHIBIT I: EXIT TICKET -->
   <section class="exhibit" data-phase="8">
     <h2>Exhibit I — Exit Ticket: Case Closed?</h2>
-    <p class="sub">Show what you've got. Three quick items.</p>
+    <p class="sub">Show what you've got — no notes, just you and the sentence. Four quick items.</p>
     <div id="exitItems"></div>
 
     <div class="card card-2">
@@ -478,7 +503,7 @@
       <button id="submitExit">Close the Case</button>
     </div>
     <div class="exit-summary card card-2" id="exitSummary">
-      <span class="seal">Case Filed</span>
+      <span class="seal">Case Filed</span><span class="rank-seal" id="rankSeal"></span>
       <p style="margin-top:12px;">Nice work. This is your case file summary — download it and submit it however your teacher collects work (LMS upload, email, etc.).</p>
       <textarea id="summaryPreview" readonly></textarea>
       <div class="btn-row">
@@ -529,7 +554,7 @@
     });
     document.getElementById('stepperLabel').textContent = phases[current].code;
     document.getElementById('stepperTitle').textContent = phases[current].title;
-    document.getElementById('stepperTime').textContent = '⏱ suggested ' + phases[current].time;
+    document.getElementById('stepperTime').textContent = '⏱ ~' + phases[current].time;
     document.getElementById('prevBtn').disabled = current === 0;
     document.getElementById('nextBtn').textContent = current === phases.length - 1 ? 'Finish' : 'Next →';
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -546,6 +571,7 @@
     var el = document.getElementById(id);
     return el ? el.value.trim() : '';
   }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
   // Warm-up reveal
   document.getElementById('warmupReveal').addEventListener('click', function () {
@@ -555,12 +581,71 @@
     document.getElementById('modelNotes').classList.add('show');
   });
 
-  // Success criteria checkboxes
-  document.querySelectorAll('#criteriaList input[type="checkbox"]').forEach(function (box) {
-    box.addEventListener('change', function () {
-      box.closest('li').classList.toggle('checked', box.checked);
+  // ---- Success criteria: single source of truth, rendered in two places, kept in sync ----
+  var successCriteria = [
+    { tag: 'Use context', text: 'Use the words and sentences around an unfamiliar word to figure out its meaning.' },
+    { tag: 'Denotative vs. connotative', text: "Explain the difference between a word's denotative (dictionary) meaning and its connotative (implied/emotional) meaning." },
+    { tag: 'Point to evidence', text: 'Point to the exact words in the text that proved my answer.' },
+    { tag: 'Try it myself first', text: 'Try each problem myself using evidence from the text — not just a guess — before checking the answer.' }
+  ];
+  var criteriaChecked = successCriteria.map(function () { return false; });
+
+  function buildCriteriaChecklist(containerId) {
+    var container = document.getElementById(containerId);
+    var ul = document.createElement('ul');
+    ul.className = 'criteria';
+    successCriteria.forEach(function (c, idx) {
+      var li = document.createElement('li');
+      li.innerHTML = '<input type="checkbox" data-criteria-idx="' + idx + '" /><span>' + c.text + '</span>';
+      ul.appendChild(li);
     });
+    container.appendChild(ul);
+  }
+  function syncCriteriaUI() {
+    document.querySelectorAll('[data-criteria-idx]').forEach(function (cb) {
+      var idx = Number(cb.dataset.criteriaIdx);
+      cb.checked = criteriaChecked[idx];
+      cb.closest('li').classList.toggle('checked', criteriaChecked[idx]);
+    });
+  }
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.matches('[data-criteria-idx]')) {
+      criteriaChecked[Number(e.target.dataset.criteriaIdx)] = e.target.checked;
+      syncCriteriaUI();
+    }
   });
+  buildCriteriaChecklist('criteriaBeforeContainer');
+  buildCriteriaChecklist('criteriaAfterContainer');
+
+  function buildGoalCheck(containerId, idxs, promptHtml) {
+    var container = document.getElementById(containerId);
+    var div = document.createElement('div');
+    div.className = 'goal-check';
+    div.innerHTML =
+      '<div class="goal-check-label">🎯 Goal Check</div>' +
+      '<p style="margin:0 0 8px;">' + promptHtml + '</p>' +
+      idxs.map(function (i) { return '<p class="goal-quote">“' + successCriteria[i].text + '”</p>'; }).join('') +
+      '<div class="btn-row"><button type="button" class="ghost goal-btn">I’ve got this — check it off</button><span class="goal-status"></span></div>';
+    var btn = div.querySelector('.goal-btn');
+    var status = div.querySelector('.goal-status');
+    btn.addEventListener('click', function () {
+      idxs.forEach(function (i) { criteriaChecked[i] = true; });
+      syncCriteriaUI();
+      status.textContent = 'Marked on your goals.';
+      btn.textContent = '✓ Checked off';
+      btn.disabled = true;
+    });
+    container.appendChild(div);
+  }
+
+  buildGoalCheck('goalCheckD', [0, 2],
+    "That's today's core move: reading around a word and pointing to the exact evidence. If Clue Hunt felt solid, these are yours:");
+  buildGoalCheck('goalCheckE', [0, 3],
+    "Three cases down. If you're consistently reasoning out the meaning yourself, before checking, mark this:");
+  buildGoalCheck('goalCheckF', [0, 2],
+    "If you can point to the exact words that proved each answer, you've got this one covered too:");
+  buildGoalCheck('goalCheckG', [1],
+    "The last two cases asked you to feel the difference between a word's dictionary meaning and its real-world sting. If that clicked:");
 
   // ---- Exhibit D: Clue Hunt (multi-select evidence chips) ----
   var evidenceSegments = [
@@ -598,6 +683,30 @@
     document.getElementById('evidenceNotes').classList.add('show');
   });
 
+  // ---- attempt tracking (for the clue counter + case file summary) ----
+  var attempts = [];
+  var goodLead = ['✓ Nailed it.', '✓ Case cracked.', '✓ Sharp eyes, detective.', '✓ Exactly right.', '✓ Good catch.'];
+  var badLead = ['↻ Not quite.', '↻ Close, but not it.', '↻ Hold on, detective —', '↻ Not this time.'];
+
+  function recordAttempt(section, idx, correct) {
+    attempts.push({ section: section, idx: idx, correct: correct });
+    updateClueCounter();
+  }
+  function tally(section) {
+    var byIdx = {};
+    attempts.forEach(function (a) { if (a.section === section) byIdx[a.idx] = a.correct; });
+    var idxs = Object.keys(byIdx);
+    var correctCount = idxs.filter(function (k) { return byIdx[k]; }).length;
+    return { correct: correctCount, total: idxs.length };
+  }
+  var ALL_SECTIONS = ['check', 'guided', 'independent', 'exit'];
+  function totalClues() {
+    return ALL_SECTIONS.reduce(function (sum, s) { return sum + tally(s).correct; }, 0);
+  }
+  function updateClueCounter() {
+    document.getElementById('stepperClues').textContent = '🔍 ' + totalClues() + ' clue' + (totalClues() === 1 ? '' : 's') + ' found';
+  }
+
   // ---- Generic MCQ item renderer: what does the word mean here? ----
   function buildMcqItem(container, item, idx, indexLabel, sectionKey) {
     var card = document.createElement('div');
@@ -620,29 +729,16 @@
         if (opt.correct) {
           btn.classList.add('correct');
           fb.className = 'feedback show good';
-          fb.textContent = '✓ Correct — ' + item.explain;
+          fb.textContent = pick(goodLead) + ' ' + item.explain;
         } else {
           btn.classList.add('incorrect');
           fb.className = 'feedback show bad';
-          fb.textContent = '↻ Not quite. Reread the sentence around the word, then try again.';
+          fb.textContent = pick(badLead) + ' Reread the sentence around the word, then try again.';
         }
       });
       choiceWrap.appendChild(btn);
     });
     container.appendChild(card);
-  }
-
-  // ---- attempt tracking for the case file summary ----
-  var attempts = [];
-  function recordAttempt(section, idx, correct) {
-    attempts.push({ section: section, idx: idx, correct: correct });
-  }
-  function tally(section) {
-    var byIdx = {};
-    attempts.forEach(function (a) { if (a.section === section) byIdx[a.idx] = a.correct; });
-    var idxs = Object.keys(byIdx);
-    var correctCount = idxs.filter(function (k) { return byIdx[k]; }).length;
-    return { correct: correctCount, total: idxs.length };
   }
 
   var checkData = [
@@ -832,11 +928,11 @@
         if (opt.correct) {
           btn.classList.add('correct');
           fb.className = 'feedback show good';
-          fb.textContent = '✓ ' + item.explain;
+          fb.textContent = pick(goodLead) + ' ' + item.explain;
         } else {
           btn.classList.add('incorrect');
           fb.className = 'feedback show bad';
-          fb.textContent = '↻ Look again at the exact words surrounding the target word.';
+          fb.textContent = pick(badLead) + ' Look again at the exact words surrounding the target word.';
         }
       });
       choiceWrap.appendChild(btn);
@@ -856,6 +952,14 @@
     return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
   }
 
+  function computeRank() {
+    var correct = totalClues();
+    var total = checkData.length + guidedData.length + independentData.length + connoData.length + exitData.length;
+    var ratio = total ? correct / total : 0;
+    var rank = ratio >= 0.85 ? 'Master Detective' : ratio >= 0.6 ? 'Skilled Detective' : 'Rookie Detective';
+    return { correct: correct, total: total, rank: rank };
+  }
+
   function buildSummary() {
     var name = val('detectiveName') || 'Unnamed Detective';
     var date = new Date().toLocaleDateString();
@@ -866,10 +970,13 @@
     var confEl = document.querySelector('#confidenceRow .fist.active');
     var confidence = confEl ? confEl.getAttribute('data-val') + '/4' : '(not rated)';
     var checkT = tally('check'), guidedT = tally('guided'), indepT = tally('independent'), exitT = tally('exit');
+    var r = computeRank();
+    var checkedGoals = successCriteria.filter(function (c, i) { return criteriaChecked[i]; }).map(function (c) { return c.tag; });
     var lines = [
       'CONTEXT CLUES CASE FILE — TEKS 9.2B',
       'Detective: ' + name,
       'Date: ' + date,
+      'RANK: ' + r.rank + ' (' + r.correct + '/' + r.total + ' correct overall)',
       '',
       'WARM-UP GUESS (leaden): ' + warmup,
       '',
@@ -877,6 +984,8 @@
       'GUIDED CASEWORK: ' + guidedT.correct + '/' + guidedT.total + ' correct',
       'SOLO CASEWORK: ' + indepT.correct + '/' + indepT.total + ' correct',
       'EXIT TICKET: ' + exitT.correct + '/' + exitT.total + ' correct',
+      '',
+      'GOALS CHECKED OFF: ' + (checkedGoals.length ? checkedGoals.join(', ') : '(none yet)'),
       '',
       'REFLECTION — a word context helped with, and why:',
       refl1,
@@ -893,6 +1002,8 @@
   }
 
   document.getElementById('submitExit').addEventListener('click', function () {
+    var r = computeRank();
+    document.getElementById('rankSeal').textContent = r.rank + ' · ' + r.correct + '/' + r.total;
     document.getElementById('summaryPreview').value = buildSummary();
     document.getElementById('exitSummary').classList.add('show');
   });
