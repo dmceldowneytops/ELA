@@ -92,6 +92,7 @@
     text-wrap: balance;
   }
   .banner p { margin: 0; opacity: 0.9; font-size: 0.95rem; max-width: 60ch; }
+  .banner .banner-note { margin-top: 8px; font-size: 0.85rem; opacity: 0.8; }
 
   /* ---- Progress stepper ---- */
   .stepper {
@@ -186,7 +187,7 @@
     border: 1px solid var(--border);
   }
   button:disabled { opacity: 0.45; cursor: not-allowed; }
-  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
 
   /* Tags for clue types */
   .tag {
@@ -282,6 +283,29 @@
 
   code.word { font-family: var(--font-mono); background: var(--surface-2); padding: 1px 5px; border-radius: 3px; }
 
+  .name-row { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; max-width: 320px; }
+  .name-row label { font-size: 0.85rem; font-weight: 600; }
+
+  /* ---- AI partner consult ---- */
+  .ai-consult { margin-top: 14px; }
+  .ai-consult-toggle {
+    background: var(--surface); color: var(--accent);
+    border: 1px dashed var(--accent); font-size: 0.85rem; padding: 8px 14px;
+  }
+  .ai-consult-panel {
+    display: none; margin-top: 10px; padding: 14px;
+    border-radius: 4px; background: var(--accent-soft); border: 1px solid var(--border);
+  }
+  .ai-consult-panel.show { display: block; }
+  .ai-consult-panel p.hint { margin: 0 0 8px; font-size: 0.85rem; color: var(--ink-soft); }
+  .ai-consult-panel textarea {
+    background: var(--surface); font-family: var(--font-mono); font-size: 0.82rem; min-height: 96px;
+  }
+  .copy-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+  .copy-status { font-size: 0.8rem; color: var(--success); }
+
+  #summaryPreview { font-family: var(--font-mono); font-size: 0.8rem; min-height: 220px; white-space: pre-wrap; }
+
   @media (max-width: 480px) {
     .banner h1 { font-size: 1.4rem; }
     .exhibit h2 { font-size: 1.25rem; }
@@ -292,7 +316,8 @@
   <div class="banner-inner">
     <div class="stamp">Case File · English I · TEKS 9.2B</div>
     <h1>Context Clues: The Case of the Unfamiliar Word</h1>
-    <p>Analyze context to distinguish between the denotative and connotative meanings of words. Work the case, phase by phase — your teacher will set the pace.</p>
+    <p>Analyze context to distinguish between the denotative and connotative meanings of words. This is a self-paced case — work it on your own, and call in your AI partner any time you want a second opinion.</p>
+    <p class="banner-note">≈25–30 minutes total, at your own pace. No partner required.</p>
   </div>
 </div>
 
@@ -304,7 +329,7 @@
         <div class="stepper-label" id="stepperLabel">EXHIBIT A</div>
         <div class="stepper-title" id="stepperTitle">Warm-Up: Word Detective</div>
       </div>
-      <div class="stepper-time" id="stepperTime">⏱ target 3 min</div>
+      <div class="stepper-time" id="stepperTime">⏱ suggested 3 min</div>
     </div>
   </div>
 </div>
@@ -315,9 +340,15 @@
   <section class="exhibit active" data-phase="0">
     <h2>Exhibit A — Word Detective</h2>
     <p class="sub">No dictionary. Just clues. You already do this every time you learn a new slang word.</p>
+
+    <div class="card card-2">
+      <p style="margin-top:0;"><strong>🔍 About your AI partner</strong></p>
+      <p style="margin-bottom:0;">Throughout this case you'll see <em>"Ask Your Consulting Detective"</em> buttons. Each one copies a ready-made prompt for you to paste into whatever AI assistant your class uses (Claude, ChatGPT, or your school's tool). The prompt is written so your AI partner asks <em>you</em> questions instead of handing over the answer — so try it yourself first, then consult if you want a second opinion.</p>
+    </div>
+
     <div class="card">
       <p class="prompt-sentence">"After the marathon, Jayden's legs felt so <mark class="target">leaden</mark> he could barely climb the porch steps."</p>
-      <p><strong>Think (60 sec), then talk to a partner (60 sec):</strong> What do you think <code class="word">leaden</code> means? What in the sentence tells you that?</p>
+      <p><strong>Think it through (60 sec):</strong> What do you think <code class="word">leaden</code> means? What in the sentence tells you that?</p>
       <textarea placeholder="Type your guess and your evidence here..." id="warmupInput"></textarea>
       <div class="btn-row">
         <button id="warmupReveal">Reveal the Detective's Notes</button>
@@ -326,6 +357,7 @@
         <p><strong>Detective's notes:</strong> <code class="word">Leaden</code> means heavy, sluggish, hard to move — like they're made of lead. The clues are the whole *situation*: just ran a marathon + can barely climb stairs. There's no signal word here — you had to read the whole scene. That's an <span class="tag tag-inf">Inference clue</span>.</p>
         <p>You just did real context-clue work without even trying. Today we're naming the strategy and leveling it up to include how words carry <em>feeling</em>, not just meaning.</p>
       </div>
+      <div id="warmupAiSlot"></div>
     </div>
   </section>
 
@@ -343,8 +375,15 @@
         <li><input type="checkbox" /><span>Use the words around an unfamiliar word to figure out its meaning.</span></li>
         <li><input type="checkbox" /><span>Explain the difference between a word's <strong>denotative</strong> (dictionary) meaning and its <strong>connotative</strong> (implied/emotional) meaning.</span></li>
         <li><input type="checkbox" /><span>Point to the exact words in the text that proved my answer.</span></li>
+        <li><input type="checkbox" /><span>Try each problem myself first, and only ask my AI partner for a hint that makes me think — not one that just gives the answer.</span></li>
       </ul>
       <p class="progress-note">Check these off as you feel confident — you'll revisit them at the exit ticket.</p>
+    </div>
+    <div class="card">
+      <div class="name-row">
+        <label for="detectiveName">Your name (so your case file is filed under you):</label>
+        <input type="text" id="detectiveName" placeholder="e.g. Jordan R." />
+      </div>
     </div>
   </section>
 
@@ -369,19 +408,21 @@
         <p>"I see <em>unlike</em> — that's a contrast signal word. So <code class="word">gregarious</code> must be the opposite of <em>reserved</em>. If reserved means quiet and withdrawn, gregarious must mean outgoing and sociable. That's an <span class="tag tag-ant">Antonym clue</span>."</p>
         <p><strong>One more layer:</strong> once we know the basic (denotative) meaning, we ask — does this word feel neutral, positive, or negative <em>in this sentence</em>? That second question is connotation, and it's where today's real target lives.</p>
       </div>
+      <div id="modelAiSlot"></div>
     </div>
   </section>
 
   <!-- EXHIBIT D: CHEW -->
   <section class="exhibit" data-phase="3">
-    <h2>Exhibit D — Partner Huddle</h2>
-    <p class="sub">30 seconds each. No writing needed — just say it out loud.</p>
+    <h2>Exhibit D — Consult Your Detective Partner</h2>
+    <p class="sub">No partner in the room? Your AI partner can quiz you as many times as you want — that's an upgrade, not a downgrade.</p>
     <div class="card">
-      <p>Turn to your partner. In your own words, name all 4 context clue types and one "tell" for each. Trade off — one of you talks, then the other.</p>
+      <p>Before you move on, make sure you can name all 4 context clue types and one "tell" for each — out loud, to yourself, or typed out.</p>
       <div class="wordbank">
         <span class="tag tag-def">Definition</span><span class="tag tag-syn">Synonym</span><span class="tag tag-ant">Antonym</span><span class="tag tag-inf">Inference</span>
       </div>
-      <p class="progress-note">Teacher is circulating — be ready to share what your partner said, not just what you said.</p>
+      <p class="progress-note">Use your AI partner below to quiz you one clue type at a time instead of just re-reading the chart.</p>
+      <div id="huddleAiSlot"></div>
     </div>
   </section>
 
@@ -394,14 +435,14 @@
 
   <!-- EXHIBIT F: GUIDED PRACTICE -->
   <section class="exhibit" data-phase="5">
-    <h2>Exhibit F — Guided Casework (We Do)</h2>
-    <p class="sub">Work these together as a class. The support fades with each item.</p>
+    <h2>Exhibit F — Guided Casework</h2>
+    <p class="sub">Try each one yourself. If you get stuck, consult your AI partner before picking an answer — it'll coach you, not tell you.</p>
     <div id="guidedItems"></div>
   </section>
 
   <!-- EXHIBIT G: INDEPENDENT PRACTICE -->
   <section class="exhibit" data-phase="6">
-    <h2>Exhibit G — Solo Casework (You Do)</h2>
+    <h2>Exhibit G — Solo Casework</h2>
     <p class="sub">Work independently. Check each answer as you go — feedback is instant.</p>
     <div class="diff-toggle">
       <button id="modeStandard" class="on">Standard</button>
@@ -414,10 +455,13 @@
       <div class="wordbank">
         <span>shared agreement</span><span>clear, easy to follow</span><span>advanced for one's age</span><span>bossy</span><span>stingy</span>
       </div>
+      <div id="supportAiSlot"></div>
     </div>
     <div class="challenge-panel card card-2" id="challengePanel">
-      <p style="margin-top:0;"><strong>Extension card:</strong> <code class="word">thrifty</code>, <code class="word">frugal</code>, and <code class="word">stingy</code> all share the same denotative meaning — careful with money. Write one sentence using context so a reader can tell, without a dictionary, that you mean the <em>negative</em> version. Then trade with another "master" student and see if they can name which word you were aiming for and why.</p>
-      <textarea placeholder="Write your connotation-challenge sentence here..."></textarea>
+      <p style="margin-top:0;"><strong>Extension card:</strong> <code class="word">thrifty</code>, <code class="word">frugal</code>, and <code class="word">stingy</code> all share the same denotative meaning — careful with money. Write one sentence using context so a reader can tell, without a dictionary, that you mean the <em>negative</em> version.</p>
+      <textarea placeholder="Write your connotation-challenge sentence here..." id="challengeInput"></textarea>
+      <p class="progress-note">Then have your AI partner guess which word you were aiming for — if it guesses wrong, your context clues need work.</p>
+      <div id="challengeAiSlot"></div>
     </div>
     <div id="independentItems"></div>
   </section>
@@ -428,22 +472,23 @@
     <p class="sub">A quick, honest check-in before the case closes.</p>
     <div class="card">
       <p><strong>Which context clue type — definition, synonym, antonym, or inference — is still trickiest for you, and why?</strong></p>
-      <textarea placeholder="I still get tripped up on... because..."></textarea>
+      <textarea placeholder="I still get tripped up on... because..." id="reflection1"></textarea>
     </div>
     <div class="card card-2">
       <p><strong>What will you do differently next time you hit an unfamiliar word while reading?</strong></p>
-      <textarea placeholder="Next time, I will..."></textarea>
+      <textarea placeholder="Next time, I will..." id="reflection2"></textarea>
+      <div id="reflectAiSlot"></div>
     </div>
   </section>
 
   <!-- EXHIBIT I: EXIT TICKET -->
   <section class="exhibit" data-phase="8">
     <h2>Exhibit I — Exit Ticket: Case Closed?</h2>
-    <p class="sub">Four quick items. Be ready to hand this in (or show your screen).</p>
+    <p class="sub">This part is just you — no AI partner here. It's the honest read on what you've got so far.</p>
     <div id="exitItems"></div>
 
     <div class="card card-2">
-      <p style="margin-top:0;"><strong>4. On a scale of 1–4, how confident are you identifying context clues on your own?</strong></p>
+      <p style="margin-top:0;"><strong>3. On a scale of 1–4, how confident are you identifying context clues on your own?</strong></p>
       <div class="fist-row" id="confidenceRow">
         <button class="fist" data-val="1">1</button>
         <button class="fist" data-val="2">2</button>
@@ -453,7 +498,7 @@
     </div>
 
     <div class="card">
-      <p style="margin-top:0;"><strong>One question I still have about context clues is...</strong></p>
+      <p style="margin-top:0;"><strong>4. One question I still have about context clues is...</strong></p>
       <textarea id="exitQuestion" placeholder="Type your question here..."></textarea>
     </div>
 
@@ -462,7 +507,12 @@
     </div>
     <div class="exit-summary card card-2" id="exitSummary">
       <span class="seal">Case Filed</span>
-      <p style="margin-top:12px;">Nice work. Show this screen to your teacher, or they'll collect the paper version — either way, your exit ticket is done.</p>
+      <p style="margin-top:12px;">Nice work. This is your case file summary — download it and submit it however your teacher collects work (LMS upload, email, etc.).</p>
+      <textarea id="summaryPreview" readonly></textarea>
+      <div class="btn-row">
+        <button id="downloadSummary">Download My Case File</button>
+        <span class="copy-status" id="downloadStatus"></span>
+      </div>
     </div>
   </section>
 
@@ -479,10 +529,10 @@
     { code: 'EXHIBIT A', title: 'Warm-Up: Word Detective', time: '3 min' },
     { code: 'EXHIBIT B', title: 'Case Brief: Objective & Success Criteria', time: '2 min' },
     { code: 'EXHIBIT C', title: 'Field Guide: 4 Types of Context Clues', time: '4 min' },
-    { code: 'EXHIBIT D', title: 'Partner Huddle', time: '1 min' },
+    { code: 'EXHIBIT D', title: 'Consult Your Detective Partner', time: '2 min' },
     { code: 'EXHIBIT E', title: 'Quick Check', time: '2 min' },
-    { code: 'EXHIBIT F', title: 'Guided Casework (We Do)', time: '5 min' },
-    { code: 'EXHIBIT G', title: 'Solo Casework (You Do)', time: '6 min' },
+    { code: 'EXHIBIT F', title: 'Guided Casework', time: '5 min' },
+    { code: 'EXHIBIT G', title: 'Solo Casework', time: '6 min' },
     { code: 'EXHIBIT H', title: "Detective's Journal", time: '2 min' },
     { code: 'EXHIBIT I', title: 'Exit Ticket', time: '3 min' }
   ];
@@ -507,7 +557,7 @@
     });
     document.getElementById('stepperLabel').textContent = phases[current].code;
     document.getElementById('stepperTitle').textContent = phases[current].title;
-    document.getElementById('stepperTime').textContent = '⏱ target ' + phases[current].time;
+    document.getElementById('stepperTime').textContent = '⏱ suggested ' + phases[current].time;
     document.getElementById('prevBtn').disabled = current === 0;
     document.getElementById('nextBtn').textContent = current === phases.length - 1 ? 'Finish' : 'Next →';
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -520,13 +570,103 @@
   });
   render();
 
-  // Warm-up reveal
+  // ---- shared helpers ----
+  function plainText(html) {
+    var d = document.createElement('div');
+    d.innerHTML = html;
+    return d.textContent;
+  }
+  function val(id) {
+    var el = document.getElementById(id);
+    return el ? el.value.trim() : '';
+  }
+
+  function addAiConsult(parentEl, labelText, hintText, promptFn) {
+    var wrap = document.createElement('div');
+    wrap.className = 'ai-consult';
+    wrap.innerHTML =
+      '<button type="button" class="ai-consult-toggle">🔍 ' + labelText + '</button>' +
+      '<div class="ai-consult-panel">' +
+        '<p class="hint">' + hintText + '</p>' +
+        '<textarea readonly rows="4"></textarea>' +
+        '<div class="copy-row"><button type="button" class="ghost copy-btn">Copy Prompt</button><span class="copy-status"></span></div>' +
+      '</div>';
+    var toggleBtn = wrap.querySelector('.ai-consult-toggle');
+    var panel = wrap.querySelector('.ai-consult-panel');
+    var ta = wrap.querySelector('textarea');
+    var copyBtn = wrap.querySelector('.copy-btn');
+    var status = wrap.querySelector('.copy-status');
+    toggleBtn.addEventListener('click', function () {
+      var opening = !panel.classList.contains('show');
+      panel.classList.toggle('show');
+      if (opening) { ta.value = promptFn(); status.textContent = ''; }
+    });
+    copyBtn.addEventListener('click', function () {
+      ta.value = promptFn();
+      function fallbackSelect() {
+        ta.focus();
+        ta.select();
+        status.textContent = 'Selected — press Ctrl/Cmd+C to copy.';
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ta.value).then(function () {
+          status.textContent = 'Copied! Paste it into your AI assistant.';
+        }).catch(fallbackSelect);
+      } else {
+        fallbackSelect();
+      }
+    });
+    parentEl.appendChild(wrap);
+    return wrap;
+  }
+
+  // ---- attempt tracking for the case file summary ----
+  var attempts = [];
+  function recordAttempt(section, idx, correct) {
+    attempts.push({ section: section, idx: idx, correct: correct });
+  }
+  function tally(section) {
+    var byIdx = {};
+    attempts.forEach(function (a) { if (a.section === section) byIdx[a.idx] = a.correct; });
+    var idxs = Object.keys(byIdx);
+    var correctCount = idxs.filter(function (k) { return byIdx[k]; }).length;
+    return { correct: correctCount, total: idxs.length };
+  }
+
+  // Warm-up reveal + AI consult
   document.getElementById('warmupReveal').addEventListener('click', function () {
     document.getElementById('warmupNotes').classList.add('show');
   });
+  addAiConsult(
+    document.getElementById('warmupAiSlot'),
+    'Compare Notes With Your AI Partner',
+    "Paste this into your class AI assistant before you check the Detective's Notes above.",
+    function () {
+      var guess = val('warmupInput') || "(I haven't guessed yet)";
+      return 'I\'m a 9th grade student working on context clues. Here\'s the sentence: "After the marathon, Jayden\'s legs felt so leaden he could barely climb the porch steps." My guess for what "leaden" means, and why: ' + guess + '. Without telling me if I\'m right yet, ask me one question that would help me check my own reasoning, then tell me whether I\'m on the right track and why.';
+    }
+  );
+
   document.getElementById('modelReveal').addEventListener('click', function () {
     document.getElementById('modelNotes').classList.add('show');
   });
+  addAiConsult(
+    document.getElementById('modelAiSlot'),
+    'Ask For Another Example',
+    'Want more practice spotting an antonym clue before moving on? Paste this in.',
+    function () {
+      return 'Give me one more sentence: a 9th-grade-level sentence that uses an antonym context clue (a contrast signal word like "but," "however," or "unlike") to help me figure out the meaning of a challenging vocabulary word. Don\'t tell me the definition — let me try to figure it out first, then check my reasoning once I respond.';
+    }
+  );
+
+  addAiConsult(
+    document.getElementById('huddleAiSlot'),
+    'Quiz Me on the 4 Clue Types',
+    'Paste this in and answer out loud or in writing before you move to the Quick Check.',
+    function () {
+      return 'Quiz me on the 4 types of context clues: definition, synonym, antonym, and inference. Ask me one at a time to name the clue type\'s "tell" (what to look for, plus example signal words), and tell me if I\'m right before moving to the next one. Start now.';
+    }
+  );
 
   // Success criteria checkboxes
   document.querySelectorAll('#criteriaList input[type="checkbox"]').forEach(function (box) {
@@ -535,13 +675,10 @@
     });
   });
 
-  // ---- Generic MCQ item renderer ----
-  function tagFor(type) {
-    var map = { def: 'Definition', syn: 'Synonym', ant: 'Antonym', inf: 'Inference' };
-    return '<span class="tag tag-' + type + '">' + map[type] + '</span>';
-  }
+  // ---- Generic MCQ item renderer (clue type identification) ----
+  var labels = { def: 'Definition', syn: 'Synonym', ant: 'Antonym', inf: 'Inference' };
 
-  function buildClueItem(container, item, idx, labelPrefix) {
+  function buildClueItem(container, item, idx, labelPrefix, sectionKey) {
     var card = document.createElement('div');
     card.className = 'card';
     card.innerHTML =
@@ -552,7 +689,6 @@
       '<div class="feedback"></div>';
     var choiceWrap = card.querySelector('.clue-choices');
     var types = ['def', 'syn', 'ant', 'inf'];
-    var labels = { def: 'Definition', syn: 'Synonym', ant: 'Antonym', inf: 'Inference' };
     types.forEach(function (t) {
       var btn = document.createElement('button');
       btn.className = 'choice';
@@ -560,10 +696,12 @@
       btn.addEventListener('click', function () {
         choiceWrap.querySelectorAll('.choice').forEach(function (c) { c.classList.remove('selected', 'correct', 'incorrect'); });
         var fb = card.querySelector('.feedback');
-        if (t === item.correct) {
+        var isCorrect = t === item.correct;
+        recordAttempt(sectionKey, idx, isCorrect);
+        if (isCorrect) {
           btn.classList.add('correct');
           fb.className = 'feedback show good';
-          fb.textContent = '✓ Correct — ' + tagFor(t).replace(/<[^>]+>/g, '') + ' clue. ' + item.explain;
+          fb.textContent = '✓ Correct — ' + labels[t] + ' clue. ' + item.explain;
         } else {
           btn.classList.add('incorrect');
           fb.className = 'feedback show bad';
@@ -572,6 +710,15 @@
       });
       choiceWrap.appendChild(btn);
     });
+    addAiConsult(
+      card,
+      'Stuck? Ask Your Consulting Detective',
+      "Your AI partner won't give you the answer — it'll ask questions to help you reason it out. Paste this in, then come back and pick your answer.",
+      function () {
+        var plain = plainText(item.sentence);
+        return 'I\'m working on identifying context clue types (definition, synonym, antonym, or inference) in this sentence: "' + plain + '" Don\'t tell me the answer outright — ask me guiding questions (like what signal words I notice, or what idea is being restated or contrasted) so I can figure out the clue type myself. Once I respond, check my reasoning.';
+      }
+    );
     container.appendChild(card);
   }
 
@@ -581,7 +728,7 @@
     { sentence: "Marcus is usually <mark class=\"target\">taciturn</mark>, but after his team won the championship, he wouldn't stop talking.", correct: 'ant', explain: '"But...wouldn\'t stop talking" contrasts with taciturn — an antonym clue.' }
   ];
   var checkContainer = document.getElementById('checkItems');
-  checkData.forEach(function (item, i) { buildClueItem(checkContainer, item, i, 'Check Item'); });
+  checkData.forEach(function (item, i) { buildClueItem(checkContainer, item, i, 'Check Item', 'check'); });
 
   var guidedData = [
     { sentence: 'The old bridge was so <mark class="target">decrepit</mark> — rusted, sagging, and missing several planks — that the town finally closed it to traffic.', correct: 'def', explain: 'The dashes list out exactly what decrepit looks like: rusted, sagging, missing planks.' },
@@ -589,7 +736,7 @@
     { sentence: "Unlike his brother's frugal habits — clipping coupons and reusing everything — Diego was notoriously <mark class=\"target\">profligate</mark>, blowing his entire paycheck within a day.", correct: 'ant', explain: '"Unlike" signals contrast with "frugal" — profligate means wasteful with money, the opposite of frugal.' }
   ];
   var guidedContainer = document.getElementById('guidedItems');
-  guidedData.forEach(function (item, i) { buildClueItem(guidedContainer, item, i, 'Guided Item'); });
+  guidedData.forEach(function (item, i) { buildClueItem(guidedContainer, item, i, 'Guided Item', 'guided'); });
 
   // ---- Independent practice: clue-type items + denotative/connotative items ----
   var independentClueData = [
@@ -598,9 +745,9 @@
     { sentence: "My little cousin is remarkably <mark class=\"target\">precocious</mark> for a six-year-old; unlike most kids her age, she already reads novels and debates politics.", correct: 'ant', explain: '"Unlike most kids her age" plus the examples that follow signal precocious = advanced beyond one\'s age.' }
   ];
   var independentContainer = document.getElementById('independentItems');
-  independentClueData.forEach(function (item, i) { buildClueItem(independentContainer, item, i, 'Independent Item'); });
+  independentClueData.forEach(function (item, i) { buildClueItem(independentContainer, item, i, 'Independent Item', 'independent'); });
 
-  function buildConnotationItem(container, item, idx) {
+  function buildConnotationItem(container, item, idx, sectionKey) {
     var card = document.createElement('div');
     card.className = 'card';
     card.innerHTML =
@@ -617,6 +764,7 @@
       btn.addEventListener('click', function () {
         choiceWrap.querySelectorAll('.choice').forEach(function (c) { c.classList.remove('correct', 'incorrect'); });
         var fb = card.querySelector('.feedback');
+        recordAttempt(sectionKey, idx, opt.correct);
         if (opt.correct) {
           btn.classList.add('correct');
           fb.className = 'feedback show good';
@@ -629,6 +777,15 @@
       });
       choiceWrap.appendChild(btn);
     });
+    addAiConsult(
+      card,
+      'Stuck? Ask Your Consulting Detective',
+      'Paste this in for a nudge on connotation, not the final answer.',
+      function () {
+        var plain = plainText(item.sentence);
+        return 'Here\'s a sentence from a denotative-vs-connotative practice: "' + plain + '" The question is: ' + item.question + ' Without giving me the answer outright, ask me questions about how the word choice makes the sentence feel, so I can reason it out myself.';
+      }
+    );
     container.appendChild(card);
   }
 
@@ -654,7 +811,7 @@
       explain: '"Stingy" shares the denotative core of "careful with money" but its connotation is negative — it implies an unwillingness to be generous.'
     }
   ];
-  connoData.forEach(function (item, i) { buildConnotationItem(independentContainer, item, i); });
+  connoData.forEach(function (item, i) { buildConnotationItem(independentContainer, item, i, 'independent'); });
 
   // Differentiation toggle
   var modeButtons = { standard: document.getElementById('modeStandard'), support: document.getElementById('modeSupport'), challenge: document.getElementById('modeChallenge') };
@@ -669,12 +826,40 @@
   modeButtons.support.addEventListener('click', function () { setMode('support'); });
   modeButtons.challenge.addEventListener('click', function () { setMode('challenge'); });
 
-  // Exit ticket items
+  addAiConsult(
+    document.getElementById('supportAiSlot'),
+    'Explain One a Different Way',
+    'Paste this in if the word bank alone isn\'t clicking.',
+    function () {
+      return 'I\'m working on context clues and need extra support. Pick one of these words — consensus, lucid, precocious, bossy, or stingy — and explain what it means using a simple, everyday scenario a 9th grader would relate to. Don\'t just give me a synonym.';
+    }
+  );
+
+  addAiConsult(
+    document.getElementById('challengeAiSlot'),
+    'Have Your AI Partner Guess',
+    'Write your sentence above first, then paste this in.',
+    function () {
+      var sentence = val('challengeInput') || '(write your sentence first!)';
+      return 'Here is a sentence I wrote to make one connotation of a word clear through context: "' + sentence + '" The word I was aiming for is one of: thrifty, frugal, or stingy (they share the same core dictionary meaning but different connotations). Guess which one I meant and explain what in my sentence gave it away. Then tell me if my context clues were strong enough or if I should revise anything.';
+    }
+  );
+
+  addAiConsult(
+    document.getElementById('reflectAiSlot'),
+    'Debrief With Your AI Partner',
+    'Write your reflection above first, then paste this in for one more push.',
+    function () {
+      var r1 = val('reflection1') || "(I haven't written my reflection yet)";
+      return 'I just finished a lesson on context clues (definition, synonym, antonym, inference clues, and denotative vs. connotative meaning). Here\'s my honest reflection on what\'s still tricky: "' + r1 + '" Ask me one follow-up question that would help me work on that weak spot next time I\'m reading, then suggest one specific strategy I can try.';
+    }
+  );
+
+  // Exit ticket items (no AI consult here — this part reflects independent mastery)
   var exitData = [
     {
       label: '1. Read the passage. What does "clemency" mean, and which clue type helped you know?',
       sentence: 'The judge, known for showing <mark class="target">clemency</mark> — leniency and mercy — to first-time offenders, reduced the sentence.',
-      question: 'What does clemency mean here, and which clue type tells you?',
       options: [
         { text: 'Mercy/leniency — a Definition clue (the dash)', correct: true },
         { text: 'Strictness — an Antonym clue', correct: false },
@@ -685,7 +870,6 @@
     {
       label: '2. Is "crafty" used with a positive, negative, or neutral connotation here?',
       sentence: "Everyone at the office admired how <mark class=\"target\">crafty</mark> Renata was, sneaking credit for other people's ideas while smiling sweetly to their faces.",
-      question: 'Crafty denotatively means "clever/skilled." What connotation does it carry in this sentence?',
       options: [
         { text: 'Negative — the surrounding actions (sneaking credit, fake smiling) make it sound sly and deceptive', correct: true },
         { text: 'Positive — it just means she is talented', correct: false },
@@ -695,7 +879,7 @@
     }
   ];
   var exitContainer = document.getElementById('exitItems');
-  exitData.forEach(function (item) {
+  exitData.forEach(function (item, idx) {
     var card = document.createElement('div');
     card.className = 'card';
     card.innerHTML =
@@ -711,6 +895,7 @@
       btn.addEventListener('click', function () {
         choiceWrap.querySelectorAll('.choice').forEach(function (c) { c.classList.remove('correct', 'incorrect'); });
         var fb = card.querySelector('.feedback');
+        recordAttempt('exit', idx, opt.correct);
         if (opt.correct) {
           btn.classList.add('correct');
           fb.className = 'feedback show good';
@@ -734,8 +919,83 @@
     });
   });
 
+  function slug(s) {
+    return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  }
+
+  function buildSummary() {
+    var name = val('detectiveName') || 'Unnamed Detective';
+    var date = new Date().toLocaleDateString();
+    var warmup = val('warmupInput') || '(not answered)';
+    var refl1 = val('reflection1') || '(not answered)';
+    var refl2 = val('reflection2') || '(not answered)';
+    var exitQ = val('exitQuestion') || '(none)';
+    var confEl = document.querySelector('#confidenceRow .fist.active');
+    var confidence = confEl ? confEl.getAttribute('data-val') + '/4' : '(not rated)';
+    var checkT = tally('check'), guidedT = tally('guided'), indepT = tally('independent'), exitT = tally('exit');
+    var lines = [
+      'CONTEXT CLUES CASE FILE — TEKS 9.2B',
+      'Detective: ' + name,
+      'Date: ' + date,
+      '',
+      'WARM-UP GUESS (leaden): ' + warmup,
+      '',
+      'QUICK CHECK: ' + checkT.correct + '/' + checkT.total + ' correct',
+      'GUIDED CASEWORK: ' + guidedT.correct + '/' + guidedT.total + ' correct',
+      'SOLO CASEWORK: ' + indepT.correct + '/' + indepT.total + ' correct',
+      'EXIT TICKET: ' + exitT.correct + '/' + exitT.total + ' correct',
+      '',
+      'REFLECTION — trickiest clue type & why:',
+      refl1,
+      '',
+      'REFLECTION — what I will do differently:',
+      refl2,
+      '',
+      'CONFIDENCE (self-rated): ' + confidence,
+      'REMAINING QUESTION: ' + exitQ,
+      '',
+      '— filed via the Context Clues interactive lesson'
+    ];
+    return lines.join('\n');
+  }
+
   document.getElementById('submitExit').addEventListener('click', function () {
+    document.getElementById('summaryPreview').value = buildSummary();
     document.getElementById('exitSummary').classList.add('show');
+  });
+
+  document.getElementById('downloadSummary').addEventListener('click', function () {
+    var summary = buildSummary();
+    document.getElementById('summaryPreview').value = summary;
+    var name = val('detectiveName');
+    var fname = 'context-clues-case-file' + (name ? '-' + slug(name) : '') + '.txt';
+    var status = document.getElementById('downloadStatus');
+    if (window.claude && window.claude.downloads) {
+      window.claude.downloads.save({ filename: fname, data: summary }).then(function () {
+        status.textContent = 'Downloaded — submit it however your teacher collects work.';
+      }).catch(function (err) {
+        if (err && err.code === 'declined') {
+          status.textContent = 'No problem — copy the text above instead.';
+        } else {
+          status.textContent = 'Could not download automatically — copy the text above instead.';
+        }
+      });
+    } else {
+      try {
+        var blob = new Blob([summary], { type: 'text/plain' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = fname;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        status.textContent = 'Downloaded — submit it however your teacher collects work.';
+      } catch (e) {
+        status.textContent = 'Could not download automatically — copy the text above instead.';
+      }
+    }
   });
 })();
 </script>
