@@ -1,0 +1,741 @@
+<title>Context Clues Case File — TEKS 9.2B</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #E9E4D8;
+    --surface: #FBF8EF;
+    --surface-2: #F1ECDE;
+    --ink: #23262B;
+    --ink-soft: #5B5648;
+    --border: #CFC6AE;
+    --accent: #24344A;
+    --accent-soft: #DDE3EA;
+    --accent-contrast: #FBF8EF;
+    --success: #3E8564;
+    --success-soft: #E1EEE5;
+    --warn: #A9660E;
+    --warn-soft: #F3E6CF;
+    --danger: #B23A2E;
+    --clue-def: #3B6FA0; --clue-def-soft: #DCE7F1;
+    --clue-syn: #3E8564; --clue-syn-soft: #E1EEE5;
+    --clue-ant: #B0591F; --clue-ant-soft: #F3E4D3;
+    --clue-inf: #7A5C9E; --clue-inf-soft: #EAE2F1;
+    --font-display: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+    --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1B2027;
+      --surface: #242B35;
+      --surface-2: #2C3440;
+      --ink: #E9E4D8;
+      --ink-soft: #A8A395;
+      --border: #3A424E;
+      --accent: #8FA8C9;
+      --accent-soft: #2E3B4E;
+      --accent-contrast: #14181D;
+      --success: #6FBE93; --success-soft: #223530;
+      --warn: #E3B15E; --warn-soft: #3A2F1C;
+      --danger: #E2695C;
+      --clue-def: #6FA0D6; --clue-def-soft: #22344A;
+      --clue-syn: #6FBE93; --clue-syn-soft: #223530;
+      --clue-ant: #E39B5E; --clue-ant-soft: #3A2C1C;
+      --clue-inf: #B79AD9; --clue-inf-soft: #322A44;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1B2027; --surface: #242B35; --surface-2: #2C3440; --ink: #E9E4D8; --ink-soft: #A8A395;
+    --border: #3A424E; --accent: #8FA8C9; --accent-soft: #2E3B4E; --accent-contrast: #14181D;
+    --success: #6FBE93; --success-soft: #223530; --warn: #E3B15E; --warn-soft: #3A2F1C; --danger: #E2695C;
+    --clue-def: #6FA0D6; --clue-def-soft: #22344A; --clue-syn: #6FBE93; --clue-syn-soft: #223530;
+    --clue-ant: #E39B5E; --clue-ant-soft: #3A2C1C; --clue-inf: #B79AD9; --clue-inf-soft: #322A44;
+  }
+  :root[data-theme="light"] {
+    --bg: #E9E4D8; --surface: #FBF8EF; --surface-2: #F1ECDE; --ink: #23262B; --ink-soft: #5B5648;
+    --border: #CFC6AE; --accent: #24344A; --accent-soft: #DDE3EA; --accent-contrast: #FBF8EF;
+    --success: #3E8564; --success-soft: #E1EEE5; --warn: #A9660E; --warn-soft: #F3E6CF; --danger: #B23A2E;
+    --clue-def: #3B6FA0; --clue-def-soft: #DCE7F1; --clue-syn: #3E8564; --clue-syn-soft: #E1EEE5;
+    --clue-ant: #B0591F; --clue-ant-soft: #F3E4D3; --clue-inf: #7A5C9E; --clue-inf-soft: #EAE2F1;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 20px 64px; }
+
+  /* ---- Header / case-file banner ---- */
+  .banner {
+    background: var(--accent);
+    color: var(--accent-contrast);
+    padding: 22px 20px 18px;
+    border-bottom: 6px double var(--border);
+  }
+  .banner-inner { max-width: 780px; margin: 0 auto; }
+  .stamp {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .banner h1 {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    margin: 6px 0 4px;
+    text-wrap: balance;
+  }
+  .banner p { margin: 0; opacity: 0.9; font-size: 0.95rem; max-width: 60ch; }
+
+  /* ---- Progress stepper ---- */
+  .stepper {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+  }
+  .stepper-inner { max-width: 780px; margin: 0 auto; }
+  .stepper-track {
+    display: flex; gap: 4px; margin-bottom: 8px;
+  }
+  .stepper-seg {
+    flex: 1; height: 6px; border-radius: 3px;
+    background: var(--border);
+    transition: background 0.25s;
+  }
+  .stepper-seg.done { background: var(--success); }
+  .stepper-seg.current { background: var(--accent); }
+  .stepper-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .stepper-label { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--ink-soft); }
+  .stepper-title { font-weight: 700; font-size: 0.98rem; }
+  .stepper-time { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-soft); white-space: nowrap; }
+
+  /* ---- Sections ("exhibits") ---- */
+  .exhibit { display: none; padding-top: 26px; }
+  .exhibit.active { display: block; animation: fadein 0.2s ease-out; }
+  @media (prefers-reduced-motion: reduce) { .exhibit.active { animation: none; } }
+  @keyframes fadein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .exhibit h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+    text-wrap: balance;
+  }
+  .exhibit .sub { color: var(--ink-soft); margin: 0 0 20px; font-size: 0.95rem; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .card-2 { background: var(--surface-2); }
+
+  .prompt-sentence {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin: 0 0 12px;
+  }
+  mark.target {
+    background: none;
+    color: var(--ink);
+    font-weight: 700;
+    border-bottom: 2px dotted var(--accent);
+    padding: 0 1px;
+  }
+
+  textarea, input[type="text"] {
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  textarea:focus, input[type="text"]:focus, button:focus-visible, .choice:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  textarea { resize: vertical; min-height: 60px; }
+
+  button {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 9px 16px;
+    border-radius: 4px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-contrast);
+    cursor: pointer;
+  }
+  button.ghost {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+
+  /* Tags for clue types */
+  .tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 100px;
+  }
+  .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .tag-def { background: var(--clue-def-soft); color: var(--clue-def); }
+  .tag-def::before { background: var(--clue-def); }
+  .tag-syn { background: var(--clue-syn-soft); color: var(--clue-syn); }
+  .tag-syn::before { background: var(--clue-syn); }
+  .tag-ant { background: var(--clue-ant-soft); color: var(--clue-ant); }
+  .tag-ant::before { background: var(--clue-ant); }
+  .tag-inf { background: var(--clue-inf-soft); color: var(--clue-inf); }
+  .tag-inf::before { background: var(--clue-inf); }
+
+  /* Anchor chart table */
+  table.chart { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  table.chart th, table.chart td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table.chart th { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+  table.chart td.signal { font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-soft); }
+
+  /* Choice buttons (MCQ) */
+  .choices { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+  .choice {
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-weight: 500;
+    font-size: 0.92rem;
+  }
+  .choice:hover { border-color: var(--accent); }
+  .choice.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .choice.correct { border-color: var(--success); background: var(--success-soft); }
+  .choice.incorrect { border-color: var(--danger); background: var(--warn-soft); }
+
+  .feedback {
+    margin-top: 10px; padding: 10px 12px; border-radius: 4px;
+    font-size: 0.9rem; display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.good { background: var(--success-soft); color: var(--success); }
+  .feedback.bad { background: var(--warn-soft); color: var(--warn); }
+
+  .reveal-block { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 0.92rem; color: var(--ink-soft); }
+  .reveal-block.show { display: block; }
+
+  .fist-row { display: flex; gap: 8px; margin: 12px 0; }
+  .fist {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--surface);
+    font-family: var(--font-mono); font-weight: 700; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center; color: var(--ink);
+  }
+  .fist.active { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+
+  .diff-toggle { display: flex; gap: 8px; margin-bottom: 16px; }
+  .diff-toggle button { flex: 1; background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
+  .diff-toggle button.on { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+
+  .support-panel, .challenge-panel { display: none; }
+  .support-panel.show, .challenge-panel.show { display: block; }
+
+  .wordbank { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .wordbank span {
+    font-family: var(--font-mono); font-size: 0.78rem;
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 4px 9px; border-radius: 4px;
+  }
+
+  .progress-note { font-size: 0.85rem; color: var(--ink-soft); margin-top: 2px; }
+  .item-index { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-soft); letter-spacing: 0.04em; }
+
+  .nav-row { display: flex; justify-content: space-between; margin-top: 28px; border-top: 1px solid var(--border); padding-top: 18px; }
+
+  .exit-summary { display: none; }
+  .exit-summary.show { display: block; }
+  .seal {
+    display: inline-block; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em;
+    border: 2px solid var(--danger); color: var(--danger); padding: 6px 12px; border-radius: 4px;
+    transform: rotate(-2deg); text-transform: uppercase;
+  }
+
+  ul.criteria { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  ul.criteria li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.95rem; }
+  ul.criteria input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent); flex-shrink: 0; }
+  ul.criteria li.checked span { color: var(--ink-soft); }
+
+  code.word { font-family: var(--font-mono); background: var(--surface-2); padding: 1px 5px; border-radius: 3px; }
+
+  @media (max-width: 480px) {
+    .banner h1 { font-size: 1.4rem; }
+    .exhibit h2 { font-size: 1.25rem; }
+  }
+</style>
+
+<div class="banner">
+  <div class="banner-inner">
+    <div class="stamp">Case File · English I · TEKS 9.2B</div>
+    <h1>Context Clues: The Case of the Unfamiliar Word</h1>
+    <p>Analyze context to distinguish between the denotative and connotative meanings of words. Work the case, phase by phase — your teacher will set the pace.</p>
+  </div>
+</div>
+
+<div class="stepper">
+  <div class="stepper-inner">
+    <div class="stepper-track" id="stepperTrack"></div>
+    <div class="stepper-row">
+      <div>
+        <div class="stepper-label" id="stepperLabel">EXHIBIT A</div>
+        <div class="stepper-title" id="stepperTitle">Warm-Up: Word Detective</div>
+      </div>
+      <div class="stepper-time" id="stepperTime">⏱ target 3 min</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- EXHIBIT A: WARM-UP -->
+  <section class="exhibit active" data-phase="0">
+    <h2>Exhibit A — Word Detective</h2>
+    <p class="sub">No dictionary. Just clues. You already do this every time you learn a new slang word.</p>
+    <div class="card">
+      <p class="prompt-sentence">"After the marathon, Jayden's legs felt so <mark class="target">leaden</mark> he could barely climb the porch steps."</p>
+      <p><strong>Think (60 sec), then talk to a partner (60 sec):</strong> What do you think <code class="word">leaden</code> means? What in the sentence tells you that?</p>
+      <textarea placeholder="Type your guess and your evidence here..." id="warmupInput"></textarea>
+      <div class="btn-row">
+        <button id="warmupReveal">Reveal the Detective's Notes</button>
+      </div>
+      <div class="reveal-block" id="warmupNotes">
+        <p><strong>Detective's notes:</strong> <code class="word">Leaden</code> means heavy, sluggish, hard to move — like they're made of lead. The clues are the whole *situation*: just ran a marathon + can barely climb stairs. There's no signal word here — you had to read the whole scene. That's an <span class="tag tag-inf">Inference clue</span>.</p>
+        <p>You just did real context-clue work without even trying. Today we're naming the strategy and leveling it up to include how words carry <em>feeling</em>, not just meaning.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXHIBIT B: OBJECTIVE -->
+  <section class="exhibit" data-phase="1">
+    <h2>Exhibit B — Case Brief</h2>
+    <p class="sub">Today's target, in plain language.</p>
+    <div class="card">
+      <p style="font-family:var(--font-display); font-size:1.1rem;">"I can use clues in a sentence to figure out what a tricky word means — and tell the difference between what a word <em>literally</em> says and what it <em>really</em> makes you feel."</p>
+    </div>
+    <div class="card card-2">
+      <p style="margin-top:0;"><strong>I'll know I've got it when I can:</strong></p>
+      <ul class="criteria" id="criteriaList">
+        <li><input type="checkbox" /><span>Name the 4 types of context clues: definition, synonym, antonym, inference.</span></li>
+        <li><input type="checkbox" /><span>Use the words around an unfamiliar word to figure out its meaning.</span></li>
+        <li><input type="checkbox" /><span>Explain the difference between a word's <strong>denotative</strong> (dictionary) meaning and its <strong>connotative</strong> (implied/emotional) meaning.</span></li>
+        <li><input type="checkbox" /><span>Point to the exact words in the text that proved my answer.</span></li>
+      </ul>
+      <p class="progress-note">Check these off as you feel confident — you'll revisit them at the exit ticket.</p>
+    </div>
+  </section>
+
+  <!-- EXHIBIT C: MINI-LESSON / CHUNK -->
+  <section class="exhibit" data-phase="2">
+    <h2>Exhibit C — Field Guide: 4 Types of Context Clues</h2>
+    <p class="sub">Every clue type has a "tell." Learn the tells.</p>
+    <div class="card">
+      <table class="chart">
+        <tr><th>Clue Type</th><th>What to look for</th><th>Signal words</th></tr>
+        <tr><td><span class="tag tag-def">Definition</span></td><td>The meaning is stated directly, often set off by commas or dashes.</td><td class="signal">is, means, which is, or</td></tr>
+        <tr><td><span class="tag tag-syn">Synonym</span></td><td>A word with a <em>similar</em> meaning appears nearby.</td><td class="signal">also, like, similarly</td></tr>
+        <tr><td><span class="tag tag-ant">Antonym</span></td><td>A word with the <em>opposite</em> meaning appears nearby — usually a contrast.</td><td class="signal">but, however, unlike, although</td></tr>
+        <tr><td><span class="tag tag-inf">Inference</span></td><td>No direct signal word — you infer meaning from the whole scene.</td><td class="signal">(read the situation)</td></tr>
+      </table>
+    </div>
+    <div class="card card-2">
+      <p style="margin-top:0;"><strong>Watch the think-aloud:</strong></p>
+      <p class="prompt-sentence">"The <mark class="target">gregarious</mark> host greeted every guest by name, told jokes, and pulled shy people into conversation — unlike his reserved business partner, who stayed quiet in the corner."</p>
+      <button id="modelReveal" class="ghost">Show the reasoning</button>
+      <div class="reveal-block" id="modelNotes">
+        <p>"I see <em>unlike</em> — that's a contrast signal word. So <code class="word">gregarious</code> must be the opposite of <em>reserved</em>. If reserved means quiet and withdrawn, gregarious must mean outgoing and sociable. That's an <span class="tag tag-ant">Antonym clue</span>."</p>
+        <p><strong>One more layer:</strong> once we know the basic (denotative) meaning, we ask — does this word feel neutral, positive, or negative <em>in this sentence</em>? That second question is connotation, and it's where today's real target lives.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXHIBIT D: CHEW -->
+  <section class="exhibit" data-phase="3">
+    <h2>Exhibit D — Partner Huddle</h2>
+    <p class="sub">30 seconds each. No writing needed — just say it out loud.</p>
+    <div class="card">
+      <p>Turn to your partner. In your own words, name all 4 context clue types and one "tell" for each. Trade off — one of you talks, then the other.</p>
+      <div class="wordbank">
+        <span class="tag tag-def">Definition</span><span class="tag tag-syn">Synonym</span><span class="tag tag-ant">Antonym</span><span class="tag tag-inf">Inference</span>
+      </div>
+      <p class="progress-note">Teacher is circulating — be ready to share what your partner said, not just what you said.</p>
+    </div>
+  </section>
+
+  <!-- EXHIBIT E: CHECK -->
+  <section class="exhibit" data-phase="4">
+    <h2>Exhibit E — Quick Check</h2>
+    <p class="sub">Which clue type is at work? Pick one.</p>
+    <div id="checkItems"></div>
+  </section>
+
+  <!-- EXHIBIT F: GUIDED PRACTICE -->
+  <section class="exhibit" data-phase="5">
+    <h2>Exhibit F — Guided Casework (We Do)</h2>
+    <p class="sub">Work these together as a class. The support fades with each item.</p>
+    <div id="guidedItems"></div>
+  </section>
+
+  <!-- EXHIBIT G: INDEPENDENT PRACTICE -->
+  <section class="exhibit" data-phase="6">
+    <h2>Exhibit G — Solo Casework (You Do)</h2>
+    <p class="sub">Work independently. Check each answer as you go — feedback is instant.</p>
+    <div class="diff-toggle">
+      <button id="modeStandard" class="on">Standard</button>
+      <button id="modeSupport">Support: word bank + stems</button>
+      <button id="modeChallenge">Challenge: extension card</button>
+    </div>
+    <div class="support-panel card card-2" id="supportPanel">
+      <p style="margin-top:0;"><strong>Sentence stem:</strong> "I know <code class="word">___</code> means <code class="word">___</code> because the text says <code class="word">___</code>."</p>
+      <p><strong>Word bank (denotative meanings):</strong></p>
+      <div class="wordbank">
+        <span>shared agreement</span><span>clear, easy to follow</span><span>advanced for one's age</span><span>bossy</span><span>stingy</span>
+      </div>
+    </div>
+    <div class="challenge-panel card card-2" id="challengePanel">
+      <p style="margin-top:0;"><strong>Extension card:</strong> <code class="word">thrifty</code>, <code class="word">frugal</code>, and <code class="word">stingy</code> all share the same denotative meaning — careful with money. Write one sentence using context so a reader can tell, without a dictionary, that you mean the <em>negative</em> version. Then trade with another "master" student and see if they can name which word you were aiming for and why.</p>
+      <textarea placeholder="Write your connotation-challenge sentence here..."></textarea>
+    </div>
+    <div id="independentItems"></div>
+  </section>
+
+  <!-- EXHIBIT H: REFLECTION -->
+  <section class="exhibit" data-phase="7">
+    <h2>Exhibit H — Detective's Journal</h2>
+    <p class="sub">A quick, honest check-in before the case closes.</p>
+    <div class="card">
+      <p><strong>Which context clue type — definition, synonym, antonym, or inference — is still trickiest for you, and why?</strong></p>
+      <textarea placeholder="I still get tripped up on... because..."></textarea>
+    </div>
+    <div class="card card-2">
+      <p><strong>What will you do differently next time you hit an unfamiliar word while reading?</strong></p>
+      <textarea placeholder="Next time, I will..."></textarea>
+    </div>
+  </section>
+
+  <!-- EXHIBIT I: EXIT TICKET -->
+  <section class="exhibit" data-phase="8">
+    <h2>Exhibit I — Exit Ticket: Case Closed?</h2>
+    <p class="sub">Four quick items. Be ready to hand this in (or show your screen).</p>
+    <div id="exitItems"></div>
+
+    <div class="card card-2">
+      <p style="margin-top:0;"><strong>4. On a scale of 1–4, how confident are you identifying context clues on your own?</strong></p>
+      <div class="fist-row" id="confidenceRow">
+        <button class="fist" data-val="1">1</button>
+        <button class="fist" data-val="2">2</button>
+        <button class="fist" data-val="3">3</button>
+        <button class="fist" data-val="4">4</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0;"><strong>One question I still have about context clues is...</strong></p>
+      <textarea id="exitQuestion" placeholder="Type your question here..."></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button id="submitExit">Close the Case</button>
+    </div>
+    <div class="exit-summary card card-2" id="exitSummary">
+      <span class="seal">Case Filed</span>
+      <p style="margin-top:12px;">Nice work. Show this screen to your teacher, or they'll collect the paper version — either way, your exit ticket is done.</p>
+    </div>
+  </section>
+
+  <div class="nav-row">
+    <button class="ghost" id="prevBtn">← Back</button>
+    <button id="nextBtn">Next →</button>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var phases = [
+    { code: 'EXHIBIT A', title: 'Warm-Up: Word Detective', time: '3 min' },
+    { code: 'EXHIBIT B', title: 'Case Brief: Objective & Success Criteria', time: '2 min' },
+    { code: 'EXHIBIT C', title: 'Field Guide: 4 Types of Context Clues', time: '4 min' },
+    { code: 'EXHIBIT D', title: 'Partner Huddle', time: '1 min' },
+    { code: 'EXHIBIT E', title: 'Quick Check', time: '2 min' },
+    { code: 'EXHIBIT F', title: 'Guided Casework (We Do)', time: '5 min' },
+    { code: 'EXHIBIT G', title: 'Solo Casework (You Do)', time: '6 min' },
+    { code: 'EXHIBIT H', title: "Detective's Journal", time: '2 min' },
+    { code: 'EXHIBIT I', title: 'Exit Ticket', time: '3 min' }
+  ];
+  var current = 0;
+  var sections = document.querySelectorAll('.exhibit');
+  var track = document.getElementById('stepperTrack');
+  phases.forEach(function () {
+    var seg = document.createElement('div');
+    seg.className = 'stepper-seg';
+    track.appendChild(seg);
+  });
+  var segs = track.querySelectorAll('.stepper-seg');
+
+  function render() {
+    sections.forEach(function (s) {
+      s.classList.toggle('active', Number(s.dataset.phase) === current);
+    });
+    segs.forEach(function (seg, i) {
+      seg.classList.remove('done', 'current');
+      if (i < current) seg.classList.add('done');
+      if (i === current) seg.classList.add('current');
+    });
+    document.getElementById('stepperLabel').textContent = phases[current].code;
+    document.getElementById('stepperTitle').textContent = phases[current].title;
+    document.getElementById('stepperTime').textContent = '⏱ target ' + phases[current].time;
+    document.getElementById('prevBtn').disabled = current === 0;
+    document.getElementById('nextBtn').textContent = current === phases.length - 1 ? 'Finish' : 'Next →';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (current > 0) { current--; render(); }
+  });
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (current < phases.length - 1) { current++; render(); }
+  });
+  render();
+
+  // Warm-up reveal
+  document.getElementById('warmupReveal').addEventListener('click', function () {
+    document.getElementById('warmupNotes').classList.add('show');
+  });
+  document.getElementById('modelReveal').addEventListener('click', function () {
+    document.getElementById('modelNotes').classList.add('show');
+  });
+
+  // Success criteria checkboxes
+  document.querySelectorAll('#criteriaList input[type="checkbox"]').forEach(function (box) {
+    box.addEventListener('change', function () {
+      box.closest('li').classList.toggle('checked', box.checked);
+    });
+  });
+
+  // ---- Generic MCQ item renderer ----
+  function tagFor(type) {
+    var map = { def: 'Definition', syn: 'Synonym', ant: 'Antonym', inf: 'Inference' };
+    return '<span class="tag tag-' + type + '">' + map[type] + '</span>';
+  }
+
+  function buildClueItem(container, item, idx, labelPrefix) {
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML =
+      '<div class="item-index">' + labelPrefix + ' ' + (idx + 1) + '</div>' +
+      '<p class="prompt-sentence">' + item.sentence + '</p>' +
+      '<p><strong>Which context clue is at work?</strong></p>' +
+      '<div class="choices clue-choices"></div>' +
+      '<div class="feedback"></div>';
+    var choiceWrap = card.querySelector('.clue-choices');
+    var types = ['def', 'syn', 'ant', 'inf'];
+    var labels = { def: 'Definition', syn: 'Synonym', ant: 'Antonym', inf: 'Inference' };
+    types.forEach(function (t) {
+      var btn = document.createElement('button');
+      btn.className = 'choice';
+      btn.textContent = labels[t];
+      btn.addEventListener('click', function () {
+        choiceWrap.querySelectorAll('.choice').forEach(function (c) { c.classList.remove('selected', 'correct', 'incorrect'); });
+        var fb = card.querySelector('.feedback');
+        if (t === item.correct) {
+          btn.classList.add('correct');
+          fb.className = 'feedback show good';
+          fb.textContent = '✓ Correct — ' + tagFor(t).replace(/<[^>]+>/g, '') + ' clue. ' + item.explain;
+        } else {
+          btn.classList.add('incorrect');
+          fb.className = 'feedback show bad';
+          fb.textContent = '↻ Not quite. Hint: look for the signal word, then try again. (Correct answer: ' + labels[item.correct] + '.)';
+        }
+      });
+      choiceWrap.appendChild(btn);
+    });
+    container.appendChild(card);
+  }
+
+  var checkData = [
+    { sentence: 'A <mark class="target">cartographer</mark> — someone who creates detailed maps — must combine artistry with precise measurement.', correct: 'def', explain: 'The dash sets off a direct definition: "someone who creates detailed maps."' },
+    { sentence: "The professor's lecture was so <mark class=\"target\">verbose</mark>, so wordy and long-winded, that half the class dozed off.", correct: 'syn', explain: '"Wordy and long-winded" restates the meaning — a synonym clue.' },
+    { sentence: "Marcus is usually <mark class=\"target\">taciturn</mark>, but after his team won the championship, he wouldn't stop talking.", correct: 'ant', explain: '"But...wouldn\'t stop talking" contrasts with taciturn — an antonym clue.' }
+  ];
+  var checkContainer = document.getElementById('checkItems');
+  checkData.forEach(function (item, i) { buildClueItem(checkContainer, item, i, 'Check Item'); });
+
+  var guidedData = [
+    { sentence: 'The old bridge was so <mark class="target">decrepit</mark> — rusted, sagging, and missing several planks — that the town finally closed it to traffic.', correct: 'def', explain: 'The dashes list out exactly what decrepit looks like: rusted, sagging, missing planks.' },
+    { sentence: "Elena's argument was <mark class=\"target\">cogent</mark>: she backed every claim with data, so even her harshest critics found it convincing.", correct: 'def', explain: 'The colon leads into a definition — a cogent argument is one that\'s convincing, well-supported.' },
+    { sentence: "Unlike his brother's frugal habits — clipping coupons and reusing everything — Diego was notoriously <mark class=\"target\">profligate</mark>, blowing his entire paycheck within a day.", correct: 'ant', explain: '"Unlike" signals contrast with "frugal" — profligate means wasteful with money, the opposite of frugal.' }
+  ];
+  var guidedContainer = document.getElementById('guidedItems');
+  guidedData.forEach(function (item, i) { buildClueItem(guidedContainer, item, i, 'Guided Item'); });
+
+  // ---- Independent practice: clue-type items + denotative/connotative items ----
+  var independentClueData = [
+    { sentence: 'Because the committee could not reach a <mark class="target">consensus</mark> — a shared agreement — the vote was postponed for another month.', correct: 'def', explain: 'The dash gives a direct definition: consensus = a shared agreement.' },
+    { sentence: "The detective's testimony was so <mark class=\"target\">lucid</mark> — clear and easy to follow — that even the youngest juror understood every detail.", correct: 'def', explain: 'The dash defines lucid directly: clear and easy to follow.' },
+    { sentence: "My little cousin is remarkably <mark class=\"target\">precocious</mark> for a six-year-old; unlike most kids her age, she already reads novels and debates politics.", correct: 'ant', explain: '"Unlike most kids her age" plus the examples that follow signal precocious = advanced beyond one\'s age.' }
+  ];
+  var independentContainer = document.getElementById('independentItems');
+  independentClueData.forEach(function (item, i) { buildClueItem(independentContainer, item, i, 'Independent Item'); });
+
+  function buildConnotationItem(container, item, idx) {
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML =
+      '<div class="item-index">Independent Item ' + (idx + 4) + ' — Denotative vs. Connotative</div>' +
+      '<p class="prompt-sentence">' + item.sentence + '</p>' +
+      '<p><strong>' + item.question + '</strong></p>' +
+      '<div class="choices conno-choices"></div>' +
+      '<div class="feedback"></div>';
+    var choiceWrap = card.querySelector('.conno-choices');
+    item.options.forEach(function (opt) {
+      var btn = document.createElement('button');
+      btn.className = 'choice';
+      btn.textContent = opt.text;
+      btn.addEventListener('click', function () {
+        choiceWrap.querySelectorAll('.choice').forEach(function (c) { c.classList.remove('correct', 'incorrect'); });
+        var fb = card.querySelector('.feedback');
+        if (opt.correct) {
+          btn.classList.add('correct');
+          fb.className = 'feedback show good';
+          fb.textContent = '✓ Correct — ' + item.explain;
+        } else {
+          btn.classList.add('incorrect');
+          fb.className = 'feedback show bad';
+          fb.textContent = '↻ Not quite — think about which word would sound like a compliment vs. a criticism here.';
+        }
+      });
+      choiceWrap.appendChild(btn);
+    });
+    container.appendChild(card);
+  }
+
+  var connoData = [
+    {
+      sentence: 'After the meeting, everyone described the new intern as <mark class="target">______</mark>.',
+      question: 'All three words below share a denotative meaning close to "takes charge." Which one would make the sentence sound like a criticism rather than a compliment?',
+      options: [
+        { text: 'assertive', correct: false },
+        { text: 'bossy', correct: true },
+        { text: 'confident', correct: false }
+      ],
+      explain: '"Bossy" shares the denotative meaning of "takes charge" but carries a negative connotation — it implies the person is overstepping.'
+    },
+    {
+      sentence: "Even though he earns a great salary, Robert is so <mark class=\"target\">______</mark> that he reuses tea bags and haggles over every purchase.",
+      question: 'Thrifty, frugal, and stingy all denote "careful with money." Which word makes Robert sound cheap and small-minded rather than simply wise with money?',
+      options: [
+        { text: 'thrifty', correct: false },
+        { text: 'frugal', correct: false },
+        { text: 'stingy', correct: true }
+      ],
+      explain: '"Stingy" shares the denotative core of "careful with money" but its connotation is negative — it implies an unwillingness to be generous.'
+    }
+  ];
+  connoData.forEach(function (item, i) { buildConnotationItem(independentContainer, item, i); });
+
+  // Differentiation toggle
+  var modeButtons = { standard: document.getElementById('modeStandard'), support: document.getElementById('modeSupport'), challenge: document.getElementById('modeChallenge') };
+  var supportPanel = document.getElementById('supportPanel');
+  var challengePanel = document.getElementById('challengePanel');
+  function setMode(mode) {
+    Object.keys(modeButtons).forEach(function (k) { modeButtons[k].classList.toggle('on', k === mode); });
+    supportPanel.classList.toggle('show', mode === 'support');
+    challengePanel.classList.toggle('show', mode === 'challenge');
+  }
+  modeButtons.standard.addEventListener('click', function () { setMode('standard'); });
+  modeButtons.support.addEventListener('click', function () { setMode('support'); });
+  modeButtons.challenge.addEventListener('click', function () { setMode('challenge'); });
+
+  // Exit ticket items
+  var exitData = [
+    {
+      label: '1. Read the passage. What does "clemency" mean, and which clue type helped you know?',
+      sentence: 'The judge, known for showing <mark class="target">clemency</mark> — leniency and mercy — to first-time offenders, reduced the sentence.',
+      question: 'What does clemency mean here, and which clue type tells you?',
+      options: [
+        { text: 'Mercy/leniency — a Definition clue (the dash)', correct: true },
+        { text: 'Strictness — an Antonym clue', correct: false },
+        { text: 'Confusion — an Inference clue', correct: false }
+      ],
+      explain: 'The dash sets off a direct restatement: clemency = leniency and mercy. That\'s a Definition clue.'
+    },
+    {
+      label: '2. Is "crafty" used with a positive, negative, or neutral connotation here?',
+      sentence: "Everyone at the office admired how <mark class=\"target\">crafty</mark> Renata was, sneaking credit for other people's ideas while smiling sweetly to their faces.",
+      question: 'Crafty denotatively means "clever/skilled." What connotation does it carry in this sentence?',
+      options: [
+        { text: 'Negative — the surrounding actions (sneaking credit, fake smiling) make it sound sly and deceptive', correct: true },
+        { text: 'Positive — it just means she is talented', correct: false },
+        { text: 'Neutral — the sentence gives no clues either way', correct: false }
+      ],
+      explain: 'The described behavior (stealing credit, fake sincerity) recasts "clever" as sly and deceptive — a negative connotation, even though the denotative meaning is neutral.'
+    }
+  ];
+  var exitContainer = document.getElementById('exitItems');
+  exitData.forEach(function (item) {
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML =
+      '<p style="margin-top:0;"><strong>' + item.label + '</strong></p>' +
+      '<p class="prompt-sentence">' + item.sentence + '</p>' +
+      '<div class="choices exit-choices"></div>' +
+      '<div class="feedback"></div>';
+    var choiceWrap = card.querySelector('.exit-choices');
+    item.options.forEach(function (opt) {
+      var btn = document.createElement('button');
+      btn.className = 'choice';
+      btn.textContent = opt.text;
+      btn.addEventListener('click', function () {
+        choiceWrap.querySelectorAll('.choice').forEach(function (c) { c.classList.remove('correct', 'incorrect'); });
+        var fb = card.querySelector('.feedback');
+        if (opt.correct) {
+          btn.classList.add('correct');
+          fb.className = 'feedback show good';
+          fb.textContent = '✓ ' + item.explain;
+        } else {
+          btn.classList.add('incorrect');
+          fb.className = 'feedback show bad';
+          fb.textContent = '↻ Look again at the exact words surrounding the target word.';
+        }
+      });
+      choiceWrap.appendChild(btn);
+    });
+    exitContainer.appendChild(card);
+  });
+
+  // Confidence fists
+  document.querySelectorAll('#confidenceRow .fist').forEach(function (f) {
+    f.addEventListener('click', function () {
+      document.querySelectorAll('#confidenceRow .fist').forEach(function (x) { x.classList.remove('active'); });
+      f.classList.add('active');
+    });
+  });
+
+  document.getElementById('submitExit').addEventListener('click', function () {
+    document.getElementById('exitSummary').classList.add('show');
+  });
+})();
+</script>
