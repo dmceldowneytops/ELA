@@ -28,23 +28,27 @@ This module is designed for **students working entirely independently** — no l
 
 Notice there is no criterion asking students to *name* definition/synonym/antonym/inference clues. Those patterns still show up in the modeling and in answer explanations (so students see *how* the clue works), but the thing students are taught, practiced, and assessed on is determining meaning — not sorting examples into categories.
 
-**These are no longer self-checked — they're auto-mastered from performance, with a built-in reteach.** Each criterion is tied to a specific block of graded items later in the module:
+**These are no longer self-checked — they're auto-mastered from performance, with a built-in reteach.** Each criterion is graded from the one activity that actually exercises the specific action named in that criterion — not just whichever section happens to come next:
 
-| Criterion | Graded from | Mastery bar |
-|---|---|---|
-| 1. Use context | Quick Check (Exhibit E, 3 items) | 2 of 3 correct |
-| 2. Denotative vs. connotative | The 2 connotation-discrimination items in Solo Casework (Exhibit G) | both correct |
-| 3. Point to evidence | Clue Hunt (Exhibit D) | exact match on the evidence chips |
-| 4. Try it myself first | Guided Casework (Exhibit F, 3 items) | 2 of 3 correct |
+| Criterion | Action being assessed | Graded from | Mastery bar | Why this activity |
+|---|---|---|---|---|
+| 1. Use context | *Figure out* a word's meaning from its surroundings | Quick Check (Exhibit E, 3 items) | 2 of 3 correct | Each item is exactly that task: read the sentence, determine the meaning. |
+| 2. Denotative vs. connotative | *Distinguish* a shared dictionary meaning from a word-specific emotional charge | The 2 connotation-discrimination items in Solo Casework (Exhibit G) | both correct | These are the only items where 3 words share one denotation and the student must isolate the connotative outlier — the literal skill named. |
+| 3. Point to evidence | *Point to* the exact words that prove an answer | Clue Hunt (Exhibit D) | exact match on the evidence chips | Clicking the precise clue phrases (and nothing extra) *is* pointing to evidence — the only activity where that's the graded action itself, not a by-product. |
+| 4. Try it myself first | *Attempt* a problem, using evidence, before any answer is revealed | The Warm-Up (Exhibit A) | wrote a real guess-plus-evidence response before clicking "Reveal the Detective's Notes" | This is the only free-response, no-options moment in the module — an MCQ's accuracy (however scored) measures whether the student got the *content* right, not whether they generated their own reasoning before checking. Guided Casework's accuracy was dropped as this criterion's evidence for exactly that reason: it re-tested criterion 1, not this one. |
 
-The checklist shown in the Case Brief (Exhibit B) and the Detective's Journal (Exhibit H) is the same live list — a checkbox turns into a green ✓ automatically the instant the relevant items clear their bar, no student action required. If a student falls short, the Goal Check right after that section doesn't just fail silently: it swaps in a short, targeted **reteach note** (a plain-language restatement of the specific move they missed) and, for Clue Hunt, a "reset & try again" button so they can retry immediately. Items stay retryable, so getting it right on a second pass still earns the mastery checkmark — mastery only ratchets forward, it never un-checks once earned. A student who still doesn't clear the bar after the reteach simply moves on (this is asynchronous — there's no one to gate them), but the gap is never hidden: the downloadable case-file summary lists **"STILL NEEDS RETEACH"** by name for every criterion that never got auto-checked, so you know exactly who needs a live pull the next time you see them.
+The checklist shown in the Case Brief (Exhibit B) and the Detective's Journal (Exhibit H) is the same live list — a checkbox turns into a green ✓ automatically the instant the relevant activity shows mastery, no student action required. Because the Warm-Up happens before the Case Brief, criterion 4 can already be checked the moment a student reaches Exhibit B — its Goal Check sits right there under the criteria list. If a student falls short on any criterion, its Goal Check swaps in a short, targeted **reteach note** (naming the specific move they missed) and, for Clue Hunt, a "reset & try again" button so they can retry immediately. Items stay retryable, so getting it right on a second pass still earns the mastery checkmark — mastery only ratchets forward, it never un-checks once earned. A student who still doesn't clear the bar after the reteach simply moves on (this is asynchronous — there's no one to gate them), but the gap is never hidden: the downloadable case-file summary lists **"STILL NEEDS RETEACH"** by name for every criterion that never got auto-checked, so you know exactly who needs a live pull the next time you see them.
+
+Guided Casework (Exhibit F) no longer carries its own Goal Check — it's scaffolded rehearsal between the modeled example (Exhibit C) and independent work (Exhibit G), and doesn't need a dedicated success-criterion tie to justify its place in the sequence.
+
+The on-screen copy stays in the case-file voice throughout — it never explains *how* the auto-grading works (no "this updates automatically" asides to students). The mechanism above is documented here for you; students just see their goals open, earned, or getting a reteach.
 
 ## Engagement & Metacognition Design
 
 Two design choices run through every exhibit, not just one section:
 
 - **A running case, not a worksheet.** The whole module is framed as one detective case file (student-facing copy leans into that voice — "clue hunt," "case brief," "detective's notes" — rather than explaining the lesson's pedagogy to students). A live **🔍 clue counter** in the header ticks up with every correct answer, and finishing the Exit Ticket reveals a **detective rank** (Rookie / Skilled / Master, based on overall accuracy) alongside the "Case Filed" seal. Correct/incorrect feedback also rotates through several phrasings instead of repeating the same line, so retrying an item doesn't feel like hitting the same wall twice.
-- **Success criteria as a running thread, auto-graded, not a one-time self-report.** The 4 success criteria are introduced once in the Case Brief (Exhibit B) and are the *same* live checklist revisited in the Detective's Journal (Exhibit H). Rather than students clicking a box on the honor system, each criterion auto-checks itself the moment the tied graded items (see table above) show mastery — a **🎯 Goal Check** card after Clue Hunt, Quick Check, Guided Casework, and Solo Casework quotes the specific criterion that section just practiced and reports "✓ Mastered" or a targeted reteach note in real time. This spreads assessment across the whole lesson instead of saving it for the end, and it replaces self-report with evidence — the checkmark means the student actually demonstrated it, not that they felt good about it.
+- **Success criteria as a running thread, auto-graded, not a one-time self-report.** The 4 success criteria are introduced once in the Case Brief (Exhibit B) and are the *same* live checklist revisited in the Detective's Journal (Exhibit H). Rather than students clicking a box on the honor system, each criterion auto-checks itself the moment the one activity that actually exercises it (see table above: the Warm-Up, Clue Hunt, Quick Check, or Solo Casework's connotation pair) shows mastery — its **🎯 Goal Check** card quotes the specific criterion and reports "✓ Earned" or a targeted reteach note in real time. This spreads assessment across the whole lesson instead of saving it for the end, and it replaces self-report with evidence — the checkmark means the student actually demonstrated that exact action, not that they felt good about it in general.
 
 ## Materials
 
@@ -74,11 +78,13 @@ Sentence: *"After the marathon, Jayden's legs felt so **leaden** he could barely
 
 Students think it through solo and type a guess + their evidence, then reveal the built-in "Detective's Notes." The explanation deliberately avoids naming a clue category — it just points out there's no single signal word, so the student had to read the whole situation. That's the point: this already *is* the skill, even without a label for it.
 
+This is also the module's only free-response, no-options moment, which is why it's what grades success criterion 4 ("try it myself first... before checking the answer"): the criterion auto-checks the instant a student writes a real guess-plus-evidence response (not just a couple of words) before clicking reveal.
+
 *Purpose: activates prior knowledge, low-stakes, no wrong answers yet — just noticing.*
 
 ## 2. Case Brief: Objective & Success Criteria (2 min)
 
-Students read the learning target and success criteria and self-check confidence. They enter their name here — it's reused to label the downloadable case-file summary at the end, so you can tell whose work is whose without a live roster check.
+Students read the learning target and success criteria. Since criterion 4 is graded from the Warm-Up they just did, its Goal Check can already read "✓ Earned" the moment they arrive here — a small, immediate payoff for something they've already done. They enter their name here — it's reused to label the downloadable case-file summary at the end, so you can tell whose work is whose without a live roster check.
 
 ## 3. CHUNK — How to Crack an Unfamiliar Word (4 min)
 
@@ -96,7 +102,7 @@ This is the new self-contained processing activity, replacing any partner- or di
 
 ## 6. Guided Casework (5 min)
 
-3 more meaning-focused items, same self-grading pattern as Check, functioning as the bridge between the fully modeled example in Exhibit C and independent work in Exhibit G. The Goal Check here auto-checks success criterion 4 ("try it myself first") once 2 of 3 items are correct, with the same reteach-note-then-retry fallback if not.
+3 more meaning-focused items, same self-grading pattern as Check, functioning as the bridge between the fully modeled example in Exhibit C and independent work in Exhibit G. It doesn't carry its own Goal Check — it's rehearsal, not a distinct skill to certify.
 
 ## 7. Solo Casework + Immediate Feedback (6 min)
 

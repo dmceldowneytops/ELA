@@ -388,8 +388,8 @@
     <div class="card card-2">
       <p style="margin-top:0;"><strong>I'll know I've got it when I can:</strong></p>
       <div id="criteriaBeforeContainer"></div>
-      <p class="progress-note">These aren't boxes you check yourself — they check off automatically as your answers below prove you've got it, one section at a time. Nothing's graded yet, so all four are still open right now; that's expected. If one doesn't turn green after a section, you'll get a quick reteach right where it matters, plus another shot.</p>
     </div>
+    <div id="goalCheckWarmup"></div>
     <div class="card">
       <div class="name-row">
         <label for="detectiveName">Your name (so your case file is filed under you):</label>
@@ -454,7 +454,6 @@
     <h2>Exhibit F — Guided Casework</h2>
     <p class="sub">Same job, tougher cases. Read closely before you commit.</p>
     <div id="guidedItems"></div>
-    <div id="goalCheckF"></div>
   </section>
 
   <!-- EXHIBIT G: INDEPENDENT PRACTICE -->
@@ -492,7 +491,7 @@
     <h2>Exhibit H — Detective's Journal</h2>
     <p class="sub">A quick, honest check-in before the case closes.</p>
     <div class="card card-2">
-      <p style="margin-top:0;"><strong>Here's the same list from the Case Brief — see what's checked off automatically and what still needs another look:</strong></p>
+      <p style="margin-top:0;"><strong>Revisit your goals from the Case Brief:</strong></p>
       <div id="criteriaAfterContainer"></div>
     </div>
     <div class="card">
@@ -601,8 +600,11 @@
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
   // Warm-up reveal
+  var warmupRevealed = false;
   document.getElementById('warmupReveal').addEventListener('click', function () {
     document.getElementById('warmupNotes').classList.add('show');
+    warmupRevealed = true;
+    evalWarmupCriterion();
   });
   document.getElementById('modelReveal').addEventListener('click', function () {
     document.getElementById('modelNotes').classList.add('show');
@@ -649,30 +651,30 @@
     var div = document.createElement('div');
     div.className = 'goal-check';
     div.innerHTML =
-      '<div class="goal-check-label">🎯 Goal Check — auto-graded</div>' +
+      '<div class="goal-check-label">🎯 Goal Check</div>' +
       '<p class="goal-quote">“' + successCriteria[ci].text + '”</p>' +
       '<div class="goal-body"></div>';
     container.appendChild(div);
   }
+  buildAutoGoalCheck('goalCheckWarmup', 3);
   buildAutoGoalCheck('goalCheckD', 2);
   buildAutoGoalCheck('goalCheckE', 0);
-  buildAutoGoalCheck('goalCheckF', 3);
   buildAutoGoalCheck('goalCheckG', 1);
 
   function waitingBodyHtml() {
-    return '<p class="goal-status goal-waiting">Answer the item(s) above — this checks itself off automatically once you show you\'ve got it.</p>';
+    return '<p class="goal-status goal-waiting">Still open.</p>';
   }
   function masteredBodyHtml() {
-    return '<p class="goal-status goal-mastered">✓ Mastered — auto-checked on your goals list.</p>';
+    return '<p class="goal-status goal-mastered">✓ Earned.</p>';
   }
   var reteachContent = {
-    context: 'Reteach: reread the whole sentence, not just the word. Look for a restatement, a similar word nearby, a contrast word like "but" or "unlike," or the overall scene. Scroll back up, reread with that in mind, and try the item(s) again — this box updates the moment you\'ve got it.',
-    independent: 'Reteach: don\'t jump to an answer. Reread the sentence once more, find the one specific detail that gives it away, and only then choose. Scroll back up and try the item(s) again — this box updates the moment you\'ve got it.',
+    context: 'Reteach: reread the whole sentence, not just the word. Look for a restatement, a similar word nearby, a contrast word like "but" or "unlike," or the overall scene. Scroll back up and try the item(s) again.',
+    tryFirst: 'Reteach: before you check an answer, write your own guess AND name the exact words that gave it away — even just a sentence. Scroll back up to Exhibit A, add that to the box, then reveal the notes again.',
     connotation: 'Reteach: two words can share a denotative (dictionary) meaning but carry a different connotative (emotional) charge. Ask: in THIS sentence, does the word make the person sound good, bad, or neutral? Scroll back up and try the connotation item(s) again.',
     evidence: 'Reteach: real evidence is what happens because of the word, or what describes it directly — not just any nearby phrase. Ask: would this phrase still make sense if I deleted the target word? If yes, it\'s probably not evidence.'
   };
   function reteachBodyHtml(key, extraHtml) {
-    return '<p class="goal-status goal-reteach">↻ Not quite there yet.</p><p class="goal-reteach-text">' + reteachContent[key] + '</p>' + (extraHtml || '');
+    return '<p class="goal-status goal-reteach">↻ Not yet.</p><p class="goal-reteach-text">' + reteachContent[key] + '</p>' + (extraHtml || '');
   }
 
   function latestCorrect(section, idx) {
@@ -707,9 +709,30 @@
     syncCriteriaUI();
   }
 
+  // Criterion 3 ("try it myself first, using evidence, before checking the answer") is graded
+  // from the one place in the module that's structurally exactly that: a free-response guess
+  // in Exhibit A, written before any answer is revealed — not an MCQ's accuracy on some other skill.
+  function evalWarmupCriterion() {
+    var container = document.getElementById('goalCheckWarmup');
+    if (!container) return;
+    var body = container.querySelector('.goal-body');
+    var text = val('warmupInput');
+    if (masteredOnce[3] || (warmupRevealed && text.length >= 15)) {
+      masteredOnce[3] = true;
+      criteriaChecked[3] = true;
+      body.innerHTML = masteredBodyHtml();
+    } else if (!warmupRevealed) {
+      criteriaChecked[3] = false;
+      body.innerHTML = waitingBodyHtml();
+    } else {
+      criteriaChecked[3] = false;
+      body.innerHTML = reteachBodyHtml('tryFirst');
+    }
+    syncCriteriaUI();
+  }
+
   function evaluateMastery() {
     evalMcqCriterion(0, [['check', 0], ['check', 1], ['check', 2]], 2 / 3, 'goalCheckE', 'context');
-    evalMcqCriterion(3, [['guided', 0], ['guided', 1], ['guided', 2]], 2 / 3, 'goalCheckF', 'independent');
     evalMcqCriterion(1, [['independent', 3], ['independent', 4]], 1, 'goalCheckG', 'connotation');
   }
 
@@ -1152,6 +1175,7 @@
   });
 
   // Render the initial (all-waiting) Goal Check states now that every item and handler exists.
+  evalWarmupCriterion();
   evaluateMastery();
   evalEvidenceCriterion();
 })();
