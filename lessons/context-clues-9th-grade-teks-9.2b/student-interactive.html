@@ -298,6 +298,32 @@
   .checklist li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.92rem; }
   .checklist input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent); flex-shrink: 0; }
 
+  /* ---- Field Report (whole-passage evidence + meaning) ---- */
+  .field-report-label {
+    font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-soft); margin: 0 0 8px;
+  }
+  .field-report-label::before { content: "📁 "; }
+
+  /* ---- Connotation slider ---- */
+  input[type="range"] {
+    width: 100%; accent-color: var(--accent); margin: 10px 0 2px; cursor: pointer;
+  }
+  .slider-scale {
+    display: flex; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--ink-soft);
+  }
+  .slider-readout { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); font-weight: 700; margin: 10px 0 0; }
+  .zone-bar { position: relative; height: 10px; background: var(--border); border-radius: 5px; margin: 34px 0 30px; }
+  .zone-target { position: absolute; top: -3px; height: 16px; background: var(--success-soft); border: 1px solid var(--success); border-radius: 4px; }
+  .zone-marker { position: absolute; top: -26px; transform: translateX(-50%); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .zone-marker::after {
+    content: ""; position: absolute; left: 50%; top: 20px; width: 2px; height: 16px;
+    background: var(--accent); transform: translateX(-50%);
+  }
+  .zone-label { position: absolute; top: 16px; transform: translateX(-50%); font-family: var(--font-mono); font-size: 0.66rem; color: var(--success); white-space: nowrap; }
+
   /* ---- Goal Check (metacognition checkpoints) ---- */
   .goal-check {
     border: 1px dashed var(--accent);
@@ -339,7 +365,7 @@
       <p class="target-label">Learning Target</p>
       <p class="target-text">"I can use clues in a sentence to figure out what a tricky word means — and tell the difference between what a word <em>literally</em> says and what it <em>really</em> makes you feel."</p>
     </div>
-    <p class="banner-note">Time to crack it: about 25–30 minutes.</p>
+    <p class="banner-note">Time to crack it: about 30–35 minutes.</p>
   </div>
 </div>
 
@@ -444,7 +470,7 @@
   <!-- EXHIBIT E: CHECK -->
   <section class="exhibit" data-phase="4">
     <h2>Exhibit E — Quick Check</h2>
-    <p class="sub">Three mysteries, three sentences. What's each word really saying?</p>
+    <p class="sub">Three cases, longer files this time. The clue isn't always sitting right next to the word.</p>
     <div id="checkItems"></div>
     <div id="goalCheckE"></div>
   </section>
@@ -452,14 +478,14 @@
   <!-- EXHIBIT F: GUIDED PRACTICE -->
   <section class="exhibit" data-phase="5">
     <h2>Exhibit F — Guided Casework</h2>
-    <p class="sub">Same job, tougher cases. Read closely before you commit.</p>
+    <p class="sub">Two full field reports. The evidence could be anywhere in the passage — not just the sentence touching the word.</p>
     <div id="guidedItems"></div>
   </section>
 
   <!-- EXHIBIT G: INDEPENDENT PRACTICE -->
   <section class="exhibit" data-phase="6">
     <h2>Exhibit G — Solo Casework</h2>
-    <p class="sub">Five more cases — the last two aren't just about meaning. They're about how a word makes you <em>feel</em>.</p>
+    <p class="sub">Five more cases. The last two aren't about meaning anymore — they're about how a word makes you <em>feel</em>, and the very last one, you'll place on a slider instead of clicking an answer.</p>
     <div class="diff-toggle">
       <button id="modeStandard" class="on">Standard</button>
       <button id="modeSupport">Support: word bank + stems</button>
@@ -469,7 +495,7 @@
       <p style="margin-top:0;"><strong>Sentence stem:</strong> "I know <code class="word">___</code> means <code class="word">___</code> because the text says <code class="word">___</code>."</p>
       <p><strong>Word bank (meanings you'll need below):</strong></p>
       <div class="wordbank">
-        <span>shared agreement</span><span>clear, easy to follow</span><span>advanced for one's age</span><span>bossy</span><span>stingy</span>
+        <span>shared agreement</span><span>clear, easy to follow</span><span>advanced for one's age</span><span>bossy</span>
       </div>
     </div>
     <div class="challenge-panel card card-2" id="challengePanel">
@@ -483,6 +509,7 @@
       </ul>
     </div>
     <div id="independentItems"></div>
+    <div id="connoSliderItem"></div>
     <div id="goalCheckG"></div>
   </section>
 
@@ -552,10 +579,10 @@
     { code: 'EXHIBIT A', title: 'Warm-Up: Word Detective', time: '3 min' },
     { code: 'EXHIBIT B', title: 'Case Brief: Objective & Success Criteria', time: '2 min' },
     { code: 'EXHIBIT C', title: 'How to Crack an Unfamiliar Word', time: '4 min' },
-    { code: 'EXHIBIT D', title: 'Clue Hunt', time: '2 min' },
-    { code: 'EXHIBIT E', title: 'Quick Check', time: '2 min' },
-    { code: 'EXHIBIT F', title: 'Guided Casework', time: '5 min' },
-    { code: 'EXHIBIT G', title: 'Solo Casework', time: '6 min' },
+    { code: 'EXHIBIT D', title: 'Clue Hunt', time: '3 min' },
+    { code: 'EXHIBIT E', title: 'Quick Check', time: '4 min' },
+    { code: 'EXHIBIT F', title: 'Guided Casework', time: '7 min' },
+    { code: 'EXHIBIT G', title: 'Solo Casework', time: '8 min' },
     { code: 'EXHIBIT H', title: "Detective's Journal", time: '2 min' },
     { code: 'EXHIBIT I', title: 'Exit Ticket', time: '3 min' }
   ];
@@ -873,105 +900,195 @@
 
   var checkData = [
     {
-      sentence: 'A <mark class="target">cartographer</mark> — someone who creates detailed maps — must combine artistry with precise measurement.',
-      question: 'What does "cartographer" most likely mean here?',
+      sentence: 'When the expedition lost the trail through the canyon, everyone turned to Elena, who spent the whole first night bent over her instruments by lamplight, plotting elevation lines and compass bearings onto a blank sheet — the only member of the crew anyone had ever called a <mark class="target">cartographer</mark>.',
+      question: 'Based on what Elena is doing, what does "cartographer" most likely mean?',
       options: [
-        { text: 'A person who makes maps', correct: true },
-        { text: 'A person who sells antiques', correct: false },
-        { text: 'A person who explores caves', correct: false }
+        { text: 'A person who draws maps', correct: true },
+        { text: 'A person who repairs old instruments', correct: false },
+        { text: 'A person who leads wilderness expeditions', correct: false },
+        { text: 'A person who studies rock formations', correct: false }
       ],
-      explain: 'The phrase right after the dash restates the meaning directly: "someone who creates detailed maps."'
+      explain: 'The word "map" never appears — you have to infer it from what she\'s actually doing: plotting elevation lines and bearings onto paper by lamplight. That combination of actions is mapmaking.'
     },
     {
-      sentence: "The professor's lecture was so <mark class=\"target\">verbose</mark>, so wordy and long-winded, that half the class dozed off.",
-      question: 'What does "verbose" most likely mean here?',
+      sentence: "The professor's lecture drifted through three separate tangents about his college roommate, and forty minutes in, we still hadn't reached the point on the syllabus he'd promised to cover in five — by then, half the room had put their heads down, and even the TA had stopped taking notes. It was, everyone agreed afterward, the most <mark class=\"target\">verbose</mark> lecture they'd sat through all semester.",
+      question: 'Based on how the lecture actually went, what does "verbose" mean?',
       options: [
-        { text: 'Using far more words than needed', correct: true },
-        { text: 'Speaking too quietly to hear', correct: false },
-        { text: 'Full of interesting new ideas', correct: false }
+        { text: 'Using far more words or time than necessary', correct: true },
+        { text: 'Delivered without any preparation', correct: false },
+        { text: 'Focused on a single, narrow topic', correct: false },
+        { text: 'Difficult to hear clearly', correct: false }
       ],
-      explain: '"So wordy and long-winded" is right there in the sentence, echoing what verbose means.'
+      explain: 'No one calls the lecture "too long" directly — you infer it from three tangents, blowing past the promised time, and the class visibly checking out.'
     },
     {
-      sentence: "Marcus is usually <mark class=\"target\">taciturn</mark>, but after his team won the championship, he wouldn't stop talking.",
-      question: 'What does "taciturn" most likely mean here?',
+      sentence: "Marcus answered questions in the fewest words possible, ate lunch alone with a book most days, and let conversations die around him rather than jump in — so when the championship buzzer sounded and he grabbed the arena microphone himself, thanking every teammate by name and refusing to stop talking for a full five minutes, even his own coach stood there stunned. That wasn't the <mark class=\"target\">taciturn</mark> kid anyone on the team recognized.",
+      question: 'Based on how differently Marcus acted after the championship, what does "taciturn" mean?',
       options: [
         { text: 'Quiet and reserved', correct: true },
-        { text: 'Loud and talkative', correct: false },
-        { text: 'Anxious and nervous', correct: false }
+        { text: 'Impatient and easily angered', correct: false },
+        { text: 'Arrogant and self-centered', correct: false },
+        { text: 'Anxious in front of crowds', correct: false }
       ],
-      explain: '"But...wouldn\'t stop talking" flips the sentence around — taciturn has to mean the opposite of talkative.'
+      explain: 'Short answers, eating alone, staying out of conversations — that\'s the "normal" Marcus. The championship moment is the opposite of all of it, which is exactly why it stunned people.'
     }
   ];
   var checkContainer = document.getElementById('checkItems');
   checkData.forEach(function (item, i) { buildMcqItem(checkContainer, item, i, 'Check Item ' + (i + 1), 'check'); });
 
-  var guidedData = [
+  // ---- Field Report: full-passage evidence-select + meaning MCQ. Clues are scattered across
+  // several sentences, not adjacent to the target word — closer to how real reading works than
+  // a single clean sentence. Each report grades as two actions: evidence pick, then meaning pick.
+  function buildFieldReportItem(container, item, idx, indexLabel) {
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML =
+      '<div class="item-index">' + indexLabel + '</div>' +
+      '<p class="field-report-label">' + item.reportTitle + '</p>' +
+      '<p class="prompt-sentence">' + item.passage + '</p>' +
+      '<p><strong>Which sentence(s) from the report actually explain what the marked word means? Select all that apply, then check.</strong></p>' +
+      '<div class="evidence-chips"></div>' +
+      '<div class="btn-row"><button type="button" class="ghost fr-check">Check My Evidence</button></div>' +
+      '<div class="reveal-block fr-evidence-notes"></div>' +
+      '<p style="margin-top:18px;"><strong>' + item.question + '</strong></p>' +
+      '<div class="choices"></div>' +
+      '<div class="feedback"></div>';
+
+    var chipWrap = card.querySelector('.evidence-chips');
+    var evidenceLockedLocal = false;
+    item.sentences.forEach(function (seg) {
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'evidence-chip';
+      chip.textContent = seg.text;
+      chip.dataset.isClue = seg.isClue ? '1' : '0';
+      chip.addEventListener('click', function () {
+        if (evidenceLockedLocal) return;
+        chip.classList.toggle('selected');
+      });
+      chipWrap.appendChild(chip);
+    });
+    var evidenceBtn = card.querySelector('.fr-check');
+    evidenceBtn.addEventListener('click', function () {
+      evidenceLockedLocal = true;
+      var exact = true;
+      chipWrap.querySelectorAll('.evidence-chip').forEach(function (chip) {
+        chip.disabled = true;
+        var isClue = chip.dataset.isClue === '1';
+        var selected = chip.classList.contains('selected');
+        if (isClue !== selected) exact = false;
+        chip.classList.remove('selected');
+        if (isClue) chip.classList.add('result-clue');
+        else if (selected) chip.classList.add('result-extra');
+      });
+      var notes = card.querySelector('.fr-evidence-notes');
+      notes.classList.add('show');
+      notes.innerHTML = '<p>' + (exact ? pick(goodLead) : pick(badLead)) + ' ' + item.evidenceNote + '</p>';
+      evidenceBtn.disabled = true;
+      recordAttempt('guided', idx * 2, exact);
+    });
+
+    var choiceWrap = card.querySelector('.choices');
+    item.options.forEach(function (opt) {
+      var btn = document.createElement('button');
+      btn.className = 'choice';
+      btn.textContent = opt.text;
+      btn.addEventListener('click', function () {
+        choiceWrap.querySelectorAll('.choice').forEach(function (c) { c.classList.remove('correct', 'incorrect'); });
+        var fb = card.querySelector('.feedback');
+        recordAttempt('guided', idx * 2 + 1, opt.correct);
+        if (opt.correct) {
+          btn.classList.add('correct');
+          fb.className = 'feedback show good';
+          fb.textContent = pick(goodLead) + ' ' + item.explain;
+        } else {
+          btn.classList.add('incorrect');
+          fb.className = 'feedback show bad';
+          fb.textContent = pick(badLead) + ' Reread the whole report, not just the sentence next to the word.';
+        }
+      });
+      choiceWrap.appendChild(btn);
+    });
+    container.appendChild(card);
+  }
+
+  var fieldReportData = [
     {
-      sentence: 'The old bridge was so <mark class="target">decrepit</mark> — rusted, sagging, and missing several planks — that the town finally closed it to traffic.',
-      question: 'What does "decrepit" most likely mean here?',
-      options: [
-        { text: 'Old and in poor, broken-down condition', correct: true },
-        { text: 'Brand new and freshly built', correct: false },
-        { text: 'Expensive and elegant', correct: false }
+      reportTitle: 'Field Report — Overnight Warehouse Incident',
+      passage: 'By the time firefighters arrived, the warehouse\'s night guard had already vanished. Neighbors said they\'d seen him slip out through a side gate around midnight, hood pulled up, glancing over his shoulder every few steps to avoid the streetlight on the corner. His shift wasn\'t supposed to end until six in the morning. When investigators finally tracked him down three days later, his <mark class="target">clandestine</mark> exit made a lot more sense: the warehouse\'s insurance policy had lapsed two weeks earlier, and he was the only person who\'d known it.',
+      sentences: [
+        { text: "By the time firefighters arrived, the warehouse's night guard had already vanished.", isClue: false },
+        { text: "Neighbors said they'd seen him slip out through a side gate around midnight, hood pulled up, glancing over his shoulder every few steps to avoid the streetlight on the corner.", isClue: true },
+        { text: "His shift wasn't supposed to end until six in the morning.", isClue: false },
+        { text: "The warehouse's insurance policy had lapsed two weeks earlier, and he was the only person who'd known it.", isClue: false }
       ],
-      explain: 'The dashes list out exactly what decrepit looks like here: rusted, sagging, missing planks.'
+      question: 'What does "clandestine" most likely mean here?',
+      options: [
+        { text: 'Secretive, done in a hidden way', correct: true },
+        { text: 'Sudden and unplanned', correct: false },
+        { text: 'Illegal but widely known about', correct: false },
+        { text: 'Reckless and careless', correct: false }
+      ],
+      evidenceNote: 'Only one sentence actually describes how he left — hood up, checking over his shoulder, avoiding the streetlight. The others explain the mystery and the motive, not the word itself.',
+      explain: 'Hood up, checking over his shoulder, avoiding the streetlight — that\'s hiding. The other sentences explain the mystery and the motive, not what "clandestine" means.'
     },
     {
-      sentence: "Elena's argument was <mark class=\"target\">cogent</mark>: she backed every claim with data, so even her harshest critics found it convincing.",
-      question: 'What does "cogent" most likely mean here?',
-      options: [
-        { text: 'Clear and convincing', correct: true },
-        { text: 'Confusing and disorganized', correct: false },
-        { text: 'Short and rushed', correct: false }
+      reportTitle: 'Field Report — Office Embezzlement Case, Closed',
+      passage: 'For six months, Maria\'s coworkers whispered that she must have falsified the numbers herself. She never argued back. Instead, she quietly handed over every email, spreadsheet, and receipt the auditors requested, and kept doing her job like nothing was wrong. When the final report cleared her name completely and named the real embezzler two floors up, she didn\'t say "I told you so" — she just went back to her desk. Six months of whispers, and she\'d finally been <mark class="target">vindicated</mark>.',
+      sentences: [
+        { text: "For six months, Maria's coworkers whispered that she must have falsified the numbers herself.", isClue: false },
+        { text: 'She never argued back.', isClue: false },
+        { text: 'Instead, she quietly handed over every email, spreadsheet, and receipt the auditors requested, and kept doing her job like nothing was wrong.', isClue: false },
+        { text: 'When the final report cleared her name completely and named the real embezzler two floors up, she didn\'t say "I told you so" — she just went back to her desk.', isClue: true }
       ],
-      explain: 'The colon leads straight into the meaning: an argument backed by data that even critics find convincing.'
-    },
-    {
-      sentence: "Unlike his brother's frugal habits — clipping coupons and reusing everything — Diego was notoriously <mark class=\"target\">profligate</mark>, blowing his entire paycheck within a day.",
-      question: 'What does "profligate" most likely mean here?',
+      question: 'What does "vindicated" most likely mean here?',
       options: [
-        { text: 'Wasteful and reckless with money', correct: true },
-        { text: 'Careful and thrifty with money', correct: false },
-        { text: 'Generous with charity donations', correct: false }
+        { text: 'Proven right or blameless after being wrongly doubted', correct: true },
+        { text: 'Promoted to a higher position', correct: false },
+        { text: 'Forgiven for a mistake she actually made', correct: false },
+        { text: 'Publicly praised for hard work', correct: false }
       ],
-      explain: '"Unlike" sets up a contrast with frugal, and "blowing his entire paycheck within a day" confirms it — profligate is the opposite of careful with money.'
+      evidenceNote: 'The accusation, her silence, and her cooperation all set up the story — but only the report actually clearing her name proves she was vindicated.',
+      explain: 'Vindicated isn\'t about a promotion or praise — it specifically means proven right after being wrongly blamed. The report clearing her name after months of suspicion is what vindicated means here.'
     }
   ];
   var guidedContainer = document.getElementById('guidedItems');
-  guidedData.forEach(function (item, i) { buildMcqItem(guidedContainer, item, i, 'Guided Item ' + (i + 1), 'guided'); });
+  fieldReportData.forEach(function (item, i) { buildFieldReportItem(guidedContainer, item, i, 'Field Report ' + (i + 1)); });
 
   // ---- Independent practice: meaning items + denotative/connotative items ----
   var independentData = [
     {
-      sentence: 'Because the committee could not reach a <mark class="target">consensus</mark> — a shared agreement — the vote was postponed for another month.',
-      question: 'What does "consensus" most likely mean here?',
+      sentence: 'After four hours of debate, the city council still hadn\'t agreed on where to put the new bike lanes — some wanted them downtown, others insisted the money should go to the suburbs first — and by midnight, the meeting adjourned with no plan and a promise to revisit it in two weeks. Reaching a <mark class="target">consensus</mark> once every member had dug into their own district\'s priorities was going to take more than a single Tuesday night.',
+      question: 'Based on how the meeting actually went, what does "consensus" most likely mean?',
       options: [
-        { text: 'A shared agreement', correct: true },
-        { text: 'A heated argument', correct: false },
-        { text: 'A formal vote count', correct: false }
+        { text: 'A shared agreement everyone accepts', correct: true },
+        { text: 'A formal vote with a clear winner', correct: false },
+        { text: 'A public announcement of a decision', correct: false },
+        { text: 'A compromise that satisfies no one', correct: false }
       ],
-      explain: 'The dash gives a direct restatement: consensus = a shared agreement.'
+      explain: 'Four hours of disagreement, no plan, and a need to revisit it later — what\'s missing is everyone actually agreeing, not just a vote or an announcement.'
     },
     {
-      sentence: "The detective's testimony was so <mark class=\"target\">lucid</mark> — clear and easy to follow — that even the youngest juror understood every detail.",
-      question: 'What does "lucid" most likely mean here?',
+      sentence: "The detective's testimony ran almost forty-five minutes and covered three separate nights and two crime scenes, yet when the jury filed out to deliberate, even the youngest juror could recite the timeline back almost word for word — nobody asked the judge to repeat a single part of it. Reporters covering the trial later called it the most <mark class=\"target\">lucid</mark> testimony given in the entire case.",
+      question: 'Based on how the jury reacted, what does "lucid" most likely mean?',
       options: [
-        { text: 'Clear and easy to understand', correct: true },
-        { text: 'Confusing and vague', correct: false },
-        { text: 'Loud and dramatic', correct: false }
+        { text: 'Clear and easy to follow', correct: true },
+        { text: 'Emotionally powerful and moving', correct: false },
+        { text: 'Brief and to the point', correct: false },
+        { text: 'Rehearsed and overly polished', correct: false }
       ],
-      explain: 'The dash defines lucid directly: clear and easy to follow.'
+      explain: 'Nobody asking the judge to repeat anything, plus the youngest juror recalling a complex timeline, points to clarity — not brevity (it ran 45 minutes) and not just emotional impact.'
     },
     {
-      sentence: "My little cousin is remarkably <mark class=\"target\">precocious</mark> for a six-year-old; unlike most kids her age, she already reads novels and debates politics.",
-      question: 'What does "precocious" most likely mean here?',
+      sentence: 'My cousin is six years old and reads at what her teacher calls a ninth-grade level; last Thanksgiving she spent twenty minutes arguing with our uncle about a ballot measure neither of us had heard of, using statistics she\'d apparently read that morning. Everyone at the table agreed she was <mark class="target">precocious</mark>, in a way that made the adults a little nervous about arguing with her.',
+      question: 'Based on what she actually did at dinner, what does "precocious" most likely mean?',
       options: [
         { text: 'Advanced or mature beyond one\'s age', correct: true },
-        { text: 'Shy and withdrawn', correct: false },
-        { text: 'Behind other kids her age', correct: false }
+        { text: 'Shy around unfamiliar topics', correct: false },
+        { text: 'Behind her classmates academically', correct: false },
+        { text: 'Rebellious toward authority figures', correct: false }
       ],
-      explain: '"Unlike most kids her age," plus the examples that follow (reading novels, debating politics), signal precocious = advanced beyond one\'s age.'
+      explain: 'Reading at a ninth-grade level and debating politics with statistics — at six years old — both point to being unusually advanced, not shy, behind, or simply rebellious.'
     }
   ];
   var independentContainer = document.getElementById('independentItems');
@@ -979,27 +1096,79 @@
 
   var connoData = [
     {
-      sentence: 'After the meeting, everyone described the new intern as <mark class="target">______</mark>.',
-      question: 'All three words below share a denotative meaning close to "takes charge." Which one would make the sentence sound like a criticism rather than a compliment?',
+      sentence: 'Two interns filed a formal complaint to HR about how the new project lead had run the launch, describing her as <mark class="target">______</mark> — even though everyone agreed she\'d gotten the deliverables done early and under budget.',
+      question: 'Assertive, decisive, and bossy all share a denotative meaning close to "takes charge." Based on the fact that the interns filed a complaint about her, which word did they most likely use?',
       options: [
         { text: 'assertive', correct: false },
-        { text: 'bossy', correct: true },
-        { text: 'confident', correct: false }
+        { text: 'decisive', correct: false },
+        { text: 'bossy', correct: true }
       ],
-      explain: '"Bossy" shares the denotative meaning of "takes charge" but carries a negative connotation — it implies the person is overstepping.'
-    },
-    {
-      sentence: "Even though he earns a great salary, Robert is so <mark class=\"target\">______</mark> that he reuses tea bags and haggles over every purchase.",
-      question: 'Thrifty, frugal, and stingy all denote "careful with money." Which word makes Robert sound cheap and small-minded rather than simply wise with money?',
-      options: [
-        { text: 'thrifty', correct: false },
-        { text: 'frugal', correct: false },
-        { text: 'stingy', correct: true }
-      ],
-      explain: '"Stingy" shares the denotative core of "careful with money" but its connotation is negative — it implies an unwillingness to be generous.'
+      explain: 'Filing a complaint, even about someone who got good results, signals a negative read on her leadership style. "Bossy" shares the denotative core of "takes charge" but carries that negative charge — it implies overstepping.'
     }
   ];
   connoData.forEach(function (item, i) { buildMcqItem(independentContainer, item, i + independentData.length, 'Independent Item ' + (i + independentData.length + 1) + ' — Denotative vs. Connotative', 'independent'); });
+
+  // ---- Connotation slider: positions a word on a negative-to-positive spectrum instead of an
+  // MCQ pick. Connotation is a spectrum, not a clean binary — this format can show that directly.
+  var sliderItem = {
+    reportTitle: null,
+    sentence: 'Even though Devon had only been trading baseball cards for a summer, he\'d already flipped a bent-corner rookie card into a mint-condition all-star signature by finding two collectors who each thought they were getting the better end of the deal. The older kids at the shop started calling him <mark class="target">shrewd</mark> — half admiring him, half wary of ever trading with him again.',
+    prompt: 'Based on how the older kids reacted — half admiring, half wary — where does "shrewd" land? Drag the slider to where you\'d place it, then lock it in.',
+    zoneMin: 55,
+    zoneMax: 85,
+    explainCorrect: 'That "half admiring, half wary" reaction is the tell: shrewd leans positive here — it\'s grudging respect for how sharp he is — but it\'s not a clean compliment the way "brilliant" or "generous" would be. The edge of wariness keeps it from sliding all the way to the positive end.',
+    explainTooNegative: 'The older kids aren\'t just suspicious of Devon — they\'re also impressed enough to keep trading with him and to talk about the deal at all. That admiration pulls "shrewd" toward the positive side, even with the wariness mixed in.',
+    explainTooPositive: 'Shrewd isn\'t a clean compliment here — the older kids are also wary of him, not just impressed. A fully glowing word wouldn\'t come with that edge of caution attached.'
+  };
+  function buildSliderItem(containerId, item, sectionKey, idx) {
+    var container = document.getElementById(containerId);
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML =
+      '<div class="item-index">Independent Item 5 — Connotation Slider</div>' +
+      '<p class="prompt-sentence">' + item.sentence + '</p>' +
+      '<p><strong>' + item.prompt + '</strong></p>' +
+      '<input type="range" min="0" max="100" value="50" id="connoRange" />' +
+      '<div class="slider-scale"><span>Negative</span><span>Neutral</span><span>Positive</span></div>' +
+      '<p class="slider-readout" id="connoReadout">50 — Neutral</p>' +
+      '<div class="btn-row"><button type="button" id="connoLockIn">Lock In My Reading</button></div>' +
+      '<div class="zone-bar" id="connoZoneBar" style="display:none;"></div>' +
+      '<div class="feedback" id="connoFeedback"></div>';
+    container.appendChild(card);
+
+    var range = card.querySelector('#connoRange');
+    var readout = card.querySelector('#connoReadout');
+    function labelFor(v) {
+      if (v < 20) return 'Strongly negative';
+      if (v < 45) return 'Leaning negative';
+      if (v <= 55) return 'Neutral';
+      if (v <= 80) return 'Leaning positive';
+      return 'Strongly positive';
+    }
+    range.addEventListener('input', function () {
+      readout.textContent = range.value + ' — ' + labelFor(Number(range.value));
+    });
+
+    card.querySelector('#connoLockIn').addEventListener('click', function (e) {
+      var btn = e.currentTarget;
+      var v = Number(range.value);
+      range.disabled = true;
+      btn.disabled = true;
+      var correct = v >= item.zoneMin && v <= item.zoneMax;
+      var zoneBar = card.querySelector('#connoZoneBar');
+      zoneBar.style.display = 'block';
+      zoneBar.innerHTML =
+        '<div class="zone-target" style="left:' + item.zoneMin + '%; width:' + (item.zoneMax - item.zoneMin) + '%;"></div>' +
+        '<div class="zone-label" style="left:' + ((item.zoneMin + item.zoneMax) / 2) + '%;">most careful readers land here</div>' +
+        '<div class="zone-marker" style="left:' + v + '%;">You: ' + v + '</div>';
+      var fb = card.querySelector('#connoFeedback');
+      var explainText = correct ? item.explainCorrect : (v < item.zoneMin ? item.explainTooNegative : item.explainTooPositive);
+      fb.className = 'feedback show ' + (correct ? 'good' : 'bad');
+      fb.textContent = (correct ? pick(goodLead) : pick(badLead)) + ' ' + explainText;
+      recordAttempt(sectionKey, idx, correct);
+    });
+  }
+  buildSliderItem('connoSliderItem', sliderItem, 'independent', independentData.length + 1);
 
   // Differentiation toggle
   var modeButtons = { standard: document.getElementById('modeStandard'), support: document.getElementById('modeSupport'), challenge: document.getElementById('modeChallenge') };
@@ -1018,23 +1187,25 @@
   var exitData = [
     {
       label: '1. Read the passage. What does "clemency" mean here?',
-      sentence: 'The judge, known for showing <mark class="target">clemency</mark> — leniency and mercy — to first-time offenders, reduced the sentence.',
+      sentence: 'After the verdict, most people expected the judge to hand down the maximum sentence — the defendant had, after all, pleaded guilty. Instead, citing his age, his clean record, and letters from his employer and pastor, the judge reduced the sentence to time served and released him that afternoon. Legal analysts covering the case were quick to note that not every judge, faced with the same file, would have offered the defendant that same <mark class="target">clemency</mark>.',
       options: [
-        { text: 'Mercy or leniency', correct: true },
-        { text: 'Strictness', correct: false },
-        { text: 'Confusion', correct: false }
+        { text: 'Mercy or leniency shown to someone facing punishment', correct: true },
+        { text: 'A formal review of a legal decision', correct: false },
+        { text: 'A guilty verdict handed down by a jury', correct: false },
+        { text: 'A request submitted by a defendant\'s lawyer', correct: false }
       ],
-      explain: 'The dash sets off a direct restatement: clemency = leniency and mercy.'
+      explain: 'The judge reducing the sentence to time served — instead of the maximum everyone expected — is the act of clemency itself. Nothing defines the word directly; you connect it to what the judge actually did.'
     },
     {
       label: '2. Is "crafty" used with a positive, negative, or neutral connotation here?',
       sentence: "Everyone at the office admired how <mark class=\"target\">crafty</mark> Renata was, sneaking credit for other people's ideas while smiling sweetly to their faces.",
       options: [
-        { text: 'Negative — the surrounding actions (sneaking credit, fake smiling) make it sound sly and deceptive', correct: true },
-        { text: 'Positive — it just means she is talented', correct: false },
-        { text: 'Neutral — the sentence gives no clues either way', correct: false }
+        { text: 'Positive', correct: false },
+        { text: 'Negative', correct: true },
+        { text: 'Neutral', correct: false },
+        { text: 'Can\'t tell from this sentence', correct: false }
       ],
-      explain: 'The described behavior (stealing credit, fake sincerity) recasts "clever" as sly and deceptive — a negative connotation, even though the denotative meaning is neutral.'
+      explain: 'The described behavior — stealing credit, fake sincerity — recasts "clever" as sly and deceptive. That\'s a negative connotation, even though the word\'s dictionary meaning is neutral.'
     }
   ];
   var exitContainer = document.getElementById('exitItems');
@@ -1084,7 +1255,7 @@
 
   function computeRank() {
     var correct = totalClues();
-    var total = checkData.length + guidedData.length + independentData.length + connoData.length + exitData.length;
+    var total = checkData.length + fieldReportData.length * 2 + independentData.length + connoData.length + 1 + exitData.length;
     var ratio = total ? correct / total : 0;
     var rank = ratio >= 0.85 ? 'Master Detective' : ratio >= 0.6 ? 'Skilled Detective' : 'Rookie Detective';
     return { correct: correct, total: total, rank: rank };

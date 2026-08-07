@@ -1,5 +1,5 @@
 # Context Clues: Decoding Denotative & Connotative Meaning
-### 9th Grade English I — Asynchronous, Self-Paced Module (≈25–30 minutes)
+### 9th Grade English I — Asynchronous, Self-Paced Module (≈30–35 minutes)
 
 ---
 
@@ -33,7 +33,7 @@ Notice there is no criterion asking students to *name* definition/synonym/antony
 | Criterion | Action being assessed | Graded from | Mastery bar | Why this activity |
 |---|---|---|---|---|
 | 1. Use context | *Figure out* a word's meaning from its surroundings | Quick Check (Exhibit E, 3 items) | 2 of 3 correct | Each item is exactly that task: read the sentence, determine the meaning. |
-| 2. Denotative vs. connotative | *Distinguish* a shared dictionary meaning from a word-specific emotional charge | The 2 connotation-discrimination items in Solo Casework (Exhibit G) | both correct | These are the only items where 3 words share one denotation and the student must isolate the connotative outlier — the literal skill named. |
+| 2. Denotative vs. connotative | *Distinguish* a shared dictionary meaning from a word-specific emotional charge | The 2 connotation items in Solo Casework (Exhibit G): an MCQ discrimination and the connotation slider | both correct / in-zone | One item isolates a connotative outlier among words with the same denotation; the other places a word's connotation on a spectrum. Together they test the concept two different ways instead of the same MCQ format twice. |
 | 3. Point to evidence | *Point to* the exact words that prove an answer | Clue Hunt (Exhibit D) | exact match on the evidence chips | Clicking the precise clue phrases (and nothing extra) *is* pointing to evidence — the only activity where that's the graded action itself, not a by-product. |
 | 4. Try it myself first | *Attempt* a problem, using evidence, before any answer is revealed | The Warm-Up (Exhibit A) | wrote a real guess-plus-evidence response before clicking "Reveal the Detective's Notes" | This is the only free-response, no-options moment in the module — an MCQ's accuracy (however scored) measures whether the student got the *content* right, not whether they generated their own reasoning before checking. Guided Casework's accuracy was dropped as this criterion's evidence for exactly that reason: it re-tested criterion 1, not this one. |
 
@@ -54,19 +54,33 @@ Two design choices run through every exhibit, not just one section:
 
 - Interactive lesson file: `student-interactive.html` — self-paced, works on any student device, no login, install, or outside tool required.
 
-## Structure at a Glance (self-paced, ≈25–30 min total)
+## Difficulty Calibration
+
+Vocabulary tier stayed the same, but the *clues* got harder — this was a deliberate revision after an early pass read as too easy for 9th grade. Two changes run through every practice item now:
+
+- **No more "free" clues.** The original draft leaned on em-dash and colon restatements ("*decrepit* — rusted, sagging, and missing several planks —") that hand the definition to the student inside the sentence's own punctuation. Every rewritten item instead requires inferring meaning from a described scene, action, or outcome — the word itself is never paraphrased anywhere nearby. Distractors were also upgraded from obviously-wrong to plausible-but-precise-in-the-wrong-way (e.g., for *consensus*, "a compromise that satisfies no one" is a genuine near-miss, not a throwaway option).
+- **Clues that aren't adjacent to the word.** Quick Check and Solo Casework items are now 2–4 sentences long, and the evidence is often in a sentence *other than* the one holding the target word — closer to how meaning actually gets built while reading a real passage, and a real test of whether a student read the whole context or just the nearest clause.
+
+## Materials, continued: two new interaction types
+
+Beyond multiple-choice and short written response, two activity types were added specifically to mimic real reading and add variety:
+
+- **Field Report (Exhibit F).** Two short narrative passages (~70–90 words each), each with one target word and its supporting evidence deliberately scattered non-adjacently across the passage. Students first select which *sentences* (not phrases) actually support the word's meaning — some plausible-looking sentences are red herrings that explain the plot, not the word — then choose the meaning from four options. This scales Clue Hunt's evidence-pointing mechanic up to paragraph length, which single, clean sentences can't test: can a student locate scattered evidence across a real passage, the way they'd have to in an actual reading assignment?
+- **Connotation Slider (Exhibit G, Independent Item 5).** Instead of picking from 3 options, students drag a 0–100 slider from "Negative" to "Positive" to place a word's connotation, then lock it in and see a shaded "where most careful readers land" zone plus their own marker for comparison. The item (*shrewd*, describing a savvy but slightly distrusted kid trader) is deliberately not a clean binary — connotation is a spectrum, and a slider can show a mixed, "half admiring, half wary" reading in a way a 3-option MCQ can't. Landing inside the target zone (55–85) counts as mastery for that item; landing outside gets an explanation of which direction to reconsider.
+
+## Structure at a Glance (self-paced, ≈30–35 min total)
 
 The interactive file walks students through 9 steps with a progress bar; "suggested" times are pacing guidance, not enforced.
 
 | # | Segment | Suggested Time | What it asks students to do |
 |---|---|---|---|
 | 1 | Warm-Up: "Word Detective" | 3 min | Guess a word's meaning from a scene with no signal word, then compare to the reveal |
-| 2 | Case Brief: Objective & Success Criteria | 2 min | Self-check the 4 success criteria; enter name for the end-of-module file |
+| 2 | Case Brief: Objective & Success Criteria | 2 min | Read the 4 success criteria; enter name for the end-of-module file |
 | 3 | **CHUNK** — How to Crack an Unfamiliar Word | 4 min | See the 5-step strategy + one fully modeled example (click-to-reveal reasoning) |
-| 4 | **CHEW** — Clue Hunt | 2 min | Click every phrase in a sentence that actually gives evidence for a word's meaning, then check against the real evidence |
-| 5 | **CHECK** — Quick Formative Check | 2 min | 3 self-grading "what does this word mean" items with instant feedback |
-| 6 | Guided Casework | 5 min | 3 more self-grading meaning items |
-| 7 | Solo Casework + Immediate Feedback | 6 min | 5 self-grading items incl. denotative/connotative discrimination; differentiation toggle |
+| 4 | **CHEW** — Clue Hunt | 3 min | Click every phrase in a sentence that actually gives evidence for a word's meaning, then check against the real evidence |
+| 5 | **CHECK** — Quick Formative Check | 4 min | 3 self-grading, multi-sentence "what does this word mean" items with instant feedback |
+| 6 | Guided Casework — Field Report | 7 min | 2 whole-passage items: select the supporting sentence(s), then choose the meaning |
+| 7 | Solo Casework + Immediate Feedback | 8 min | 5 self-grading items: 3 meaning, 1 connotation-discrimination MCQ, 1 connotation slider; differentiation toggle |
 | 8 | Detective's Journal (Reflection) | 2 min | Two written reflection prompts |
 | 9 | Exit Ticket | 3 min | Independent check + downloadable case-file summary |
 
@@ -94,25 +108,30 @@ Instead of a 4-category chart to memorize, students see a 5-step strategy (read 
 
 This is the new self-contained processing activity, replacing any partner- or discussion-based "chew." Students see a sentence with an unfamiliar word (*incendiary*) and click every phrase they think is actual evidence for its meaning. Checking reveals which phrases are real evidence (color-coded) versus just scene-setting, plus the word's meaning. The Goal Check right after is where success criterion 3 ("point to evidence") lives: an *exact* match (every real clue selected, nothing extra) auto-checks it immediately; anything less pops a short reteach note plus a "reset the chips & try again" button, so students can retry on the spot until they clear it.
 
-## 5. CHECK — Quick Formative Check (2 min)
+## 5. CHECK — Quick Formative Check (4 min)
 
-3 self-grading multiple-choice items, each asking "what does the word mean here?" with 3 plausible options. Feedback is immediate; the explanation for each item names the specific evidence in the sentence rather than a clue-type label. Items stay retryable, so a wrong first click never locks anything.
+3 self-grading multiple-choice items, each 2–3 sentences of narrative context asking "what does the word mean here?" with 4 plausible options — no dash- or colon-restatements; meaning has to be inferred from what's described happening. Feedback is immediate; the explanation for each item names the specific evidence in the passage rather than a clue-type label. Items stay retryable, so a wrong first click never locks anything.
 
 **Reteach, without a live teacher in the loop:** the item's own feedback ("Reread the sentence around the word, then try again") is the first layer of reteach. The Goal Check after this section watches all 3 items and auto-checks success criterion 1 ("use context") once 2 of 3 are correct; short of that, it swaps in a short reteach note restating the strategy and points students back up to retry — no external help needed, and the checkmark appears live the moment they clear the bar.
 
-## 6. Guided Casework (5 min)
+## 6. Guided Casework — Field Report (7 min)
 
-3 more meaning-focused items, same self-grading pattern as Check, functioning as the bridge between the fully modeled example in Exhibit C and independent work in Exhibit G. It doesn't carry its own Goal Check — it's rehearsal, not a distinct skill to certify.
+Two whole-passage items (*clandestine*, *vindicated*), each a short narrative (~70–90 words) with the target word's supporting evidence scattered non-adjacently through the text. For each report, students first select which sentence(s) actually explain the word's meaning from a set of 3–4 (only one is ever the real clue — the others explain the plot or motive, testing whether students can tell "relevant to the story" apart from "relevant to the word"), then choose the meaning from 4 options. This is the bridge between the fully modeled example in Exhibit C and independent work in Exhibit G, now scaled to paragraph length instead of a single sentence. It doesn't carry its own Goal Check — it's rehearsal, not a distinct skill to certify.
 
-## 7. Solo Casework + Immediate Feedback (6 min)
+## 7. Solo Casework + Immediate Feedback (8 min)
 
-5 items: 3 plain meaning-determination items, then 2 **denotative vs. connotative** discrimination items (e.g., *bossy* vs. *assertive* vs. *confident*; *stingy* vs. *frugal* vs. *thrifty*) — this pair is the direct TEKS 9.2B application and the heart of the lesson. Feedback is instant per item. The Goal Check here targets success criterion 2 (denotative vs. connotative) specifically and requires *both* connotation items correct — the strictest bar in the module, since this is the actual standard being assessed — with a reteach note (and the chance to go back and retry) if a student misses either one.
+5 items: 3 plain meaning-determination items (longer, multi-sentence, non-adjacent-clue versions of *consensus*, *lucid*, *precocious*), then 2 connotation items that are the direct TEKS 9.2B application and the heart of the lesson —
+
+- **Item 4**, an MCQ discrimination (*bossy* vs. *assertive* vs. *decisive*, all sharing "takes charge"): the scenario (coworkers filing a formal complaint about someone who got great results) forces students to infer the negative read themselves, rather than a "criticism vs. compliment" framing doing it for them.
+- **Item 5**, the connotation slider (see above): students drag to place *shrewd* on a spectrum rather than picking from options, and see a shaded "expert zone" plus their own marker after locking in.
+
+Feedback is instant per item. The Goal Check here targets success criterion 2 (denotative vs. connotative) specifically and requires *both* connotation items correct — the strictest bar in the module, since this is the actual standard being assessed — with a reteach note (and the chance to go back and retry) if a student misses either one.
 
 ## 8. Differentiation (self-service, embedded in Solo Casework)
 
 A toggle lets students choose their own support level, since there's no teacher available to assign a tier in an asynchronous module (consider briefly previewing all three modes with the whole group *before* releasing this asynchronously):
 
-**Support:** sentence stems + a plain-language meaning word bank stay visible during practice.
+**Support:** sentence stems + a plain-language meaning word bank (for the 3 meaning items and the *bossy* item — the slider isn't a fill-in-blank task, so it isn't in the word bank) stay visible during practice.
 
 **Challenge (extension):** students write their own sentence engineering context to make one connotation of *thrifty/frugal/stingy* unmistakable, then self-check it against a short checklist (does a reader need the word named directly? did I use a real situation, not just an adjective? would swapping in the neutral word suddenly sound like a compliment?) — a metacognitive self-assessment in place of trading with a partner, since creative writing can't be auto-graded by the tool itself.
 
@@ -122,13 +141,13 @@ Opens with the same 4-criteria checklist from the Case Brief, now asking student
 
 ## 10. Exit Ticket (3 min)
 
-1. **"Clemency"** passage — meaning only (mercy/leniency), no clue-type sub-question.
-2. **"Crafty"** passage — denotative meaning (clever/skilled) vs. its negative connotation in context (implies sly/deceptive).
+1. **"Clemency"** passage — a 3-sentence courtroom scene (a judge reducing a sentence to time served against expectations); 4 options, meaning inferred from the judge's action rather than a restated definition.
+2. **"Crafty"** passage — connotation only, and the 4 answer choices are now bare labels (Positive / Negative / Neutral / Can't tell) instead of the old options that explained their own reasoning inside the option text.
 3. Self-rating, 1–4 confidence.
 4. Open "one question I still have" response.
 
 **Answer Key:**
-1. *Clemency* = mercy/leniency, directly restated after the dash.
+1. *Clemency* = mercy/leniency shown to someone facing punishment — inferred from the judge reducing the sentence to time served instead of the maximum everyone expected.
 2. *Crafty* carries a **negative** connotation here — the surrounding behavior (stealing credit, fake sincerity) recasts "clever" as sly/deceptive.
 3–4. Self-report — flag any 1s/2s and any recurring open questions for your next warm-up or a small-group pull the next time you do see students live.
 
