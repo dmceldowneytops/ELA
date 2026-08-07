@@ -16,7 +16,8 @@ This module is designed for **students working entirely independently** — no l
 
 ## Student-Friendly Objective & Success Criteria
 
-**Learning Target (shown on-screen, Exhibit B):**
+**Standard and Learning Target are both shown at the very top of the page**, above the stepper, before Exhibit A even starts — not just tucked into the Case Brief. The banner shows the actual TEKS language verbatim (§110.36(c)(2)(B): "Analyze context to distinguish between the denotative and connotative meanings of words.") directly above the student-friendly restatement:
+
 > "I can use clues in a sentence to figure out what a tricky word means — and tell the difference between what a word *literally* says and what it *really* makes you feel."
 
 **Success Criteria — I know I've got it when I can:**
@@ -27,12 +28,23 @@ This module is designed for **students working entirely independently** — no l
 
 Notice there is no criterion asking students to *name* definition/synonym/antonym/inference clues. Those patterns still show up in the modeling and in answer explanations (so students see *how* the clue works), but the thing students are taught, practiced, and assessed on is determining meaning — not sorting examples into categories.
 
+**These are no longer self-checked — they're auto-mastered from performance, with a built-in reteach.** Each criterion is tied to a specific block of graded items later in the module:
+
+| Criterion | Graded from | Mastery bar |
+|---|---|---|
+| 1. Use context | Quick Check (Exhibit E, 3 items) | 2 of 3 correct |
+| 2. Denotative vs. connotative | The 2 connotation-discrimination items in Solo Casework (Exhibit G) | both correct |
+| 3. Point to evidence | Clue Hunt (Exhibit D) | exact match on the evidence chips |
+| 4. Try it myself first | Guided Casework (Exhibit F, 3 items) | 2 of 3 correct |
+
+The checklist shown in the Case Brief (Exhibit B) and the Detective's Journal (Exhibit H) is the same live list — a checkbox turns into a green ✓ automatically the instant the relevant items clear their bar, no student action required. If a student falls short, the Goal Check right after that section doesn't just fail silently: it swaps in a short, targeted **reteach note** (a plain-language restatement of the specific move they missed) and, for Clue Hunt, a "reset & try again" button so they can retry immediately. Items stay retryable, so getting it right on a second pass still earns the mastery checkmark — mastery only ratchets forward, it never un-checks once earned. A student who still doesn't clear the bar after the reteach simply moves on (this is asynchronous — there's no one to gate them), but the gap is never hidden: the downloadable case-file summary lists **"STILL NEEDS RETEACH"** by name for every criterion that never got auto-checked, so you know exactly who needs a live pull the next time you see them.
+
 ## Engagement & Metacognition Design
 
 Two design choices run through every exhibit, not just one section:
 
 - **A running case, not a worksheet.** The whole module is framed as one detective case file (student-facing copy leans into that voice — "clue hunt," "case brief," "detective's notes" — rather than explaining the lesson's pedagogy to students). A live **🔍 clue counter** in the header ticks up with every correct answer, and finishing the Exit Ticket reveals a **detective rank** (Rookie / Skilled / Master, based on overall accuracy) alongside the "Case Filed" seal. Correct/incorrect feedback also rotates through several phrasings instead of repeating the same line, so retrying an item doesn't feel like hitting the same wall twice.
-- **Success criteria as a running thread, not a one-time checklist.** The 4 success criteria are introduced once in the Case Brief (Exhibit B) but are the *same* checklist revisited in the Detective's Journal (Exhibit H) — checking a box in either place updates both. In between, a **🎯 Goal Check** card appears after Clue Hunt, Quick Check, Guided Casework, and Solo Casework, quoting the specific criterion that section just practiced and inviting the student to check it off right there if it landed. This spreads self-assessment across the whole lesson instead of saving it for the end, which is what actually builds metacognition — noticing "did I just do that goal" in the moment, not just rating confidence retroactively.
+- **Success criteria as a running thread, auto-graded, not a one-time self-report.** The 4 success criteria are introduced once in the Case Brief (Exhibit B) and are the *same* live checklist revisited in the Detective's Journal (Exhibit H). Rather than students clicking a box on the honor system, each criterion auto-checks itself the moment the tied graded items (see table above) show mastery — a **🎯 Goal Check** card after Clue Hunt, Quick Check, Guided Casework, and Solo Casework quotes the specific criterion that section just practiced and reports "✓ Mastered" or a targeted reteach note in real time. This spreads assessment across the whole lesson instead of saving it for the end, and it replaces self-report with evidence — the checkmark means the student actually demonstrated it, not that they felt good about it.
 
 ## Materials
 
@@ -74,21 +86,21 @@ Instead of a 4-category chart to memorize, students see a 5-step strategy (read 
 
 ## 4. CHEW — Clue Hunt (2 min)
 
-This is the new self-contained processing activity, replacing any partner- or discussion-based "chew." Students see a sentence with an unfamiliar word (*incendiary*) and click every phrase they think is actual evidence for its meaning. Checking reveals which phrases are real evidence (color-coded) versus just scene-setting, plus the word's meaning — a quick, low-stakes rehearsal of the core skill (finding and using evidence) with immediate, specific feedback, entirely inside the tool. A Goal Check immediately after invites students to check off "use context" and "point to evidence" if this rehearsal felt solid.
+This is the new self-contained processing activity, replacing any partner- or discussion-based "chew." Students see a sentence with an unfamiliar word (*incendiary*) and click every phrase they think is actual evidence for its meaning. Checking reveals which phrases are real evidence (color-coded) versus just scene-setting, plus the word's meaning. The Goal Check right after is where success criterion 3 ("point to evidence") lives: an *exact* match (every real clue selected, nothing extra) auto-checks it immediately; anything less pops a short reteach note plus a "reset the chips & try again" button, so students can retry on the spot until they clear it.
 
 ## 5. CHECK — Quick Formative Check (2 min)
 
-3 self-grading multiple-choice items, each asking "what does the word mean here?" with 3 plausible options. Feedback is immediate; the explanation for each item names the specific evidence in the sentence rather than a clue-type label.
+3 self-grading multiple-choice items, each asking "what does the word mean here?" with 3 plausible options. Feedback is immediate; the explanation for each item names the specific evidence in the sentence rather than a clue-type label. Items stay retryable, so a wrong first click never locks anything.
 
-**Reteach, without a live teacher in the loop:** the item's own feedback ("Reread the sentence around the word, then try again") is the reteach mechanism — a student can retry a Check or Guided item as many times as needed, right there, without external help. A Goal Check follows, tied to "use context" and "try it myself first."
+**Reteach, without a live teacher in the loop:** the item's own feedback ("Reread the sentence around the word, then try again") is the first layer of reteach. The Goal Check after this section watches all 3 items and auto-checks success criterion 1 ("use context") once 2 of 3 are correct; short of that, it swaps in a short reteach note restating the strategy and points students back up to retry — no external help needed, and the checkmark appears live the moment they clear the bar.
 
 ## 6. Guided Casework (5 min)
 
-3 more meaning-focused items, same self-grading pattern as Check, functioning as the bridge between the fully modeled example in Exhibit C and independent work in Exhibit G. Another Goal Check follows, reinforcing "point to evidence."
+3 more meaning-focused items, same self-grading pattern as Check, functioning as the bridge between the fully modeled example in Exhibit C and independent work in Exhibit G. The Goal Check here auto-checks success criterion 4 ("try it myself first") once 2 of 3 items are correct, with the same reteach-note-then-retry fallback if not.
 
 ## 7. Solo Casework + Immediate Feedback (6 min)
 
-5 items: 3 plain meaning-determination items, then 2 **denotative vs. connotative** discrimination items (e.g., *bossy* vs. *assertive* vs. *confident*; *stingy* vs. *frugal* vs. *thrifty*) — this pair is the direct TEKS 9.2B application and the heart of the lesson. Feedback is instant per item. The Goal Check here targets the denotative/connotative criterion specifically, since these last two items are where that distinction is actually exercised.
+5 items: 3 plain meaning-determination items, then 2 **denotative vs. connotative** discrimination items (e.g., *bossy* vs. *assertive* vs. *confident*; *stingy* vs. *frugal* vs. *thrifty*) — this pair is the direct TEKS 9.2B application and the heart of the lesson. Feedback is instant per item. The Goal Check here targets success criterion 2 (denotative vs. connotative) specifically and requires *both* connotation items correct — the strictest bar in the module, since this is the actual standard being assessed — with a reteach note (and the chance to go back and retry) if a student misses either one.
 
 ## 8. Differentiation (self-service, embedded in Solo Casework)
 
@@ -116,12 +128,12 @@ Opens with the same 4-criteria checklist from the Case Brief, now asking student
 
 ### Collecting evidence of completion
 
-Since there's no teacher in the room to observe the work happening, the module ends with a **"Close the Case" → "Download My Case File"** step. It compiles a plain-text summary — student name, detective rank + overall score, warm-up guess, correct/attempted counts for Quick Check / Guided / Solo Casework / Exit Ticket, which success criteria the student checked off, both reflection responses, confidence rating, and any open question — and offers it as a download the student can submit through your LMS, email, or however you already collect asynchronous work. If a student's browser blocks the download, the same summary is shown in a copyable text box as a fallback, so there's always a way to turn it in.
+Since there's no teacher in the room to observe the work happening, the module ends with a **"Close the Case" → "Download My Case File"** step. It compiles a plain-text summary — student name, detective rank + overall score, warm-up guess, correct/attempted counts for Quick Check / Guided / Solo Casework / Exit Ticket, which success criteria auto-mastered ("GOALS AUTO-MASTERED") versus which never cleared their bar even after the in-tool reteach ("STILL NEEDS RETEACH"), both reflection responses, confidence rating, and any open question — and offers it as a download the student can submit through your LMS, email, or however you already collect asynchronous work. If a student's browser blocks the download, the same summary is shown in a copyable text box as a fallback, so there's always a way to turn it in.
 
 ---
 
 ## Facilitator Notes
 
-- **Immediate, in-tool feedback replaces live monitoring**: every item self-grades and every reveal is instant, because there's no teacher walking the room to catch confusion in the moment. Skim the downloaded summaries (especially low scores + low confidence ratings) to decide who needs a live small-group reteach next time you *do* have them in person.
+- **Immediate, in-tool feedback and auto-graded mastery replace live monitoring**: every item self-grades, every reveal is instant, and each success criterion checks itself off from real performance (see the mastery table above) rather than a student's self-report — because there's no teacher walking the room to catch confusion in the moment. The fastest way to find who needs you: scan downloaded summaries for anything listed under **"STILL NEEDS RETEACH"** — that student hit the in-tool reteach for that skill and still didn't clear it, which is your clearest signal for a live small-group pull next time you have them in person.
 - The lesson intentionally **does not** ask students to name or sort clue types (definition/synonym/antonym/inference). If your team's broader curriculum still wants that vocabulary explicitly taught and assessed, that's a separate, short follow-up lesson — don't fold it back into this one, since mixing "use the clue" with "label the clue" dilutes the practice time available for the actual TEKS 9.2B target (denotative vs. connotative meaning).
 - Companion file: `student-interactive.html` — open in any browser; also runs as a published Claude Artifact if you'd rather share a link than the raw file. Nothing in the file calls out to any external tool or service.

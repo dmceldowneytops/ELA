@@ -81,6 +81,22 @@
   }
   .banner p { margin: 0; opacity: 0.9; font-size: 0.95rem; max-width: 60ch; }
   .banner .banner-note { margin-top: 8px; font-size: 0.85rem; opacity: 0.8; }
+  .standard-block {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: rgba(0,0,0,0.15);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 4px;
+    max-width: 60ch;
+  }
+  .standard-label, .target-label {
+    font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+    text-transform: uppercase; opacity: 0.8; margin: 0 0 3px;
+  }
+  .target-label { margin-top: 10px; }
+  .standard-text, .target-text {
+    font-family: var(--font-display); font-style: italic; margin: 0; font-size: 0.95rem; line-height: 1.5;
+  }
 
   /* ---- Progress stepper ---- */
   .stepper {
@@ -251,7 +267,8 @@
 
   ul.criteria { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   ul.criteria li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.95rem; }
-  ul.criteria input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent); flex-shrink: 0; }
+  .crit-icon { margin-top: 1px; width: 18px; flex-shrink: 0; font-weight: 700; color: var(--ink-soft); }
+  .crit-icon.done { color: var(--success); }
   ul.criteria li.checked span { color: var(--ink-soft); }
 
   code.word { font-family: var(--font-mono); background: var(--surface-2); padding: 1px 5px; border-radius: 3px; }
@@ -294,7 +311,11 @@
     text-transform: uppercase; color: var(--accent); margin-bottom: 6px;
   }
   .goal-quote { font-style: italic; color: var(--ink-soft); margin: 4px 0; font-size: 0.88rem; }
-  .goal-status { font-size: 0.8rem; color: var(--success); }
+  .goal-status { font-size: 0.85rem; margin: 0; }
+  .goal-status.goal-waiting { color: var(--ink-soft); }
+  .goal-status.goal-mastered { color: var(--success); font-weight: 700; }
+  .goal-status.goal-reteach { color: var(--warn); font-weight: 700; }
+  .goal-reteach-text { font-size: 0.88rem; color: var(--ink-soft); margin: 4px 0 0; }
 
   .copy-status { font-size: 0.8rem; color: var(--success); }
 
@@ -312,6 +333,12 @@
     <div class="stamp">Case File · English I · TEKS 9.2B</div>
     <h1>Context Clues: The Case of the Unfamiliar Word</h1>
     <p>Every sentence in this file is hiding a word you don't know yet — and every one of those words leaves clues. Your job: find them, use them, crack the case.</p>
+    <div class="standard-block">
+      <p class="standard-label">Standard — TEKS ELAR §110.36(c)(2)(B), English I 9.2B</p>
+      <p class="standard-text">"Analyze context to distinguish between the denotative and connotative meanings of words."</p>
+      <p class="target-label">Learning Target</p>
+      <p class="target-text">"I can use clues in a sentence to figure out what a tricky word means — and tell the difference between what a word <em>literally</em> says and what it <em>really</em> makes you feel."</p>
+    </div>
     <p class="banner-note">Time to crack it: about 25–30 minutes.</p>
   </div>
 </div>
@@ -361,7 +388,7 @@
     <div class="card card-2">
       <p style="margin-top:0;"><strong>I'll know I've got it when I can:</strong></p>
       <div id="criteriaBeforeContainer"></div>
-      <p class="progress-note">Check these off as you earn them — you'll come back to this list in your journal.</p>
+      <p class="progress-note">These aren't boxes you check yourself — they check off automatically as your answers below prove you've got it, one section at a time. Nothing's graded yet, so all four are still open right now; that's expected. If one doesn't turn green after a section, you'll get a quick reteach right where it matters, plus another shot.</p>
     </div>
     <div class="card">
       <div class="name-row">
@@ -465,7 +492,7 @@
     <h2>Exhibit H — Detective's Journal</h2>
     <p class="sub">A quick, honest check-in before the case closes.</p>
     <div class="card card-2">
-      <p style="margin-top:0;"><strong>Revisit your goals from the Case Brief — check off what's true now:</strong></p>
+      <p style="margin-top:0;"><strong>Here's the same list from the Case Brief — see what's checked off automatically and what still needs another look:</strong></p>
       <div id="criteriaAfterContainer"></div>
     </div>
     <div class="card">
@@ -581,7 +608,7 @@
     document.getElementById('modelNotes').classList.add('show');
   });
 
-  // ---- Success criteria: single source of truth, rendered in two places, kept in sync ----
+  // ---- Success criteria: single source of truth, auto-mastered from actual performance ----
   var successCriteria = [
     { tag: 'Use context', text: 'Use the words and sentences around an unfamiliar word to figure out its meaning.' },
     { tag: 'Denotative vs. connotative', text: "Explain the difference between a word's denotative (dictionary) meaning and its connotative (implied/emotional) meaning." },
@@ -589,6 +616,7 @@
     { tag: 'Try it myself first', text: 'Try each problem myself using evidence from the text — not just a guess — before checking the answer.' }
   ];
   var criteriaChecked = successCriteria.map(function () { return false; });
+  var masteredOnce = successCriteria.map(function () { return false; });
 
   function buildCriteriaChecklist(containerId) {
     var container = document.getElementById(containerId);
@@ -596,56 +624,94 @@
     ul.className = 'criteria';
     successCriteria.forEach(function (c, idx) {
       var li = document.createElement('li');
-      li.innerHTML = '<input type="checkbox" data-criteria-idx="' + idx + '" /><span>' + c.text + '</span>';
+      li.innerHTML = '<span class="crit-icon" data-criteria-idx="' + idx + '">○</span><span>' + c.text + '</span>';
       ul.appendChild(li);
     });
     container.appendChild(ul);
   }
   function syncCriteriaUI() {
-    document.querySelectorAll('[data-criteria-idx]').forEach(function (cb) {
-      var idx = Number(cb.dataset.criteriaIdx);
-      cb.checked = criteriaChecked[idx];
-      cb.closest('li').classList.toggle('checked', criteriaChecked[idx]);
+    document.querySelectorAll('[data-criteria-idx]').forEach(function (el) {
+      var idx = Number(el.dataset.criteriaIdx);
+      var done = criteriaChecked[idx];
+      el.textContent = done ? '✓' : '○';
+      el.classList.toggle('done', done);
+      el.closest('li').classList.toggle('checked', done);
     });
   }
-  document.addEventListener('change', function (e) {
-    if (e.target && e.target.matches('[data-criteria-idx]')) {
-      criteriaChecked[Number(e.target.dataset.criteriaIdx)] = e.target.checked;
-      syncCriteriaUI();
-    }
-  });
   buildCriteriaChecklist('criteriaBeforeContainer');
   buildCriteriaChecklist('criteriaAfterContainer');
 
-  function buildGoalCheck(containerId, idxs, promptHtml) {
+  // Each Goal Check watches specific graded items and auto-marks its criterion the moment
+  // the student's current answers clear the bar. Falling short surfaces a reteach instead of
+  // a locked failure — the student can go back, reread the reteach note, and retry the items above.
+  function buildAutoGoalCheck(containerId, ci) {
     var container = document.getElementById(containerId);
     var div = document.createElement('div');
     div.className = 'goal-check';
     div.innerHTML =
-      '<div class="goal-check-label">🎯 Goal Check</div>' +
-      '<p style="margin:0 0 8px;">' + promptHtml + '</p>' +
-      idxs.map(function (i) { return '<p class="goal-quote">“' + successCriteria[i].text + '”</p>'; }).join('') +
-      '<div class="btn-row"><button type="button" class="ghost goal-btn">I’ve got this — check it off</button><span class="goal-status"></span></div>';
-    var btn = div.querySelector('.goal-btn');
-    var status = div.querySelector('.goal-status');
-    btn.addEventListener('click', function () {
-      idxs.forEach(function (i) { criteriaChecked[i] = true; });
-      syncCriteriaUI();
-      status.textContent = 'Marked on your goals.';
-      btn.textContent = '✓ Checked off';
-      btn.disabled = true;
-    });
+      '<div class="goal-check-label">🎯 Goal Check — auto-graded</div>' +
+      '<p class="goal-quote">“' + successCriteria[ci].text + '”</p>' +
+      '<div class="goal-body"></div>';
     container.appendChild(div);
   }
+  buildAutoGoalCheck('goalCheckD', 2);
+  buildAutoGoalCheck('goalCheckE', 0);
+  buildAutoGoalCheck('goalCheckF', 3);
+  buildAutoGoalCheck('goalCheckG', 1);
 
-  buildGoalCheck('goalCheckD', [0, 2],
-    "That's today's core move: reading around a word and pointing to the exact evidence. If Clue Hunt felt solid, these are yours:");
-  buildGoalCheck('goalCheckE', [0, 3],
-    "Three cases down. If you're consistently reasoning out the meaning yourself, before checking, mark this:");
-  buildGoalCheck('goalCheckF', [0, 2],
-    "If you can point to the exact words that proved each answer, you've got this one covered too:");
-  buildGoalCheck('goalCheckG', [1],
-    "The last two cases asked you to feel the difference between a word's dictionary meaning and its real-world sting. If that clicked:");
+  function waitingBodyHtml() {
+    return '<p class="goal-status goal-waiting">Answer the item(s) above — this checks itself off automatically once you show you\'ve got it.</p>';
+  }
+  function masteredBodyHtml() {
+    return '<p class="goal-status goal-mastered">✓ Mastered — auto-checked on your goals list.</p>';
+  }
+  var reteachContent = {
+    context: 'Reteach: reread the whole sentence, not just the word. Look for a restatement, a similar word nearby, a contrast word like "but" or "unlike," or the overall scene. Scroll back up, reread with that in mind, and try the item(s) again — this box updates the moment you\'ve got it.',
+    independent: 'Reteach: don\'t jump to an answer. Reread the sentence once more, find the one specific detail that gives it away, and only then choose. Scroll back up and try the item(s) again — this box updates the moment you\'ve got it.',
+    connotation: 'Reteach: two words can share a denotative (dictionary) meaning but carry a different connotative (emotional) charge. Ask: in THIS sentence, does the word make the person sound good, bad, or neutral? Scroll back up and try the connotation item(s) again.',
+    evidence: 'Reteach: real evidence is what happens because of the word, or what describes it directly — not just any nearby phrase. Ask: would this phrase still make sense if I deleted the target word? If yes, it\'s probably not evidence.'
+  };
+  function reteachBodyHtml(key, extraHtml) {
+    return '<p class="goal-status goal-reteach">↻ Not quite there yet.</p><p class="goal-reteach-text">' + reteachContent[key] + '</p>' + (extraHtml || '');
+  }
+
+  function latestCorrect(section, idx) {
+    var found;
+    attempts.forEach(function (a) { if (a.section === section && a.idx === idx) found = a.correct; });
+    return found;
+  }
+  function tallyPairs(pairs) {
+    var attempted = 0, correct = 0;
+    pairs.forEach(function (p) {
+      var v = latestCorrect(p[0], p[1]);
+      if (v !== undefined) { attempted++; if (v) correct++; }
+    });
+    return { attempted: attempted, correct: correct, total: pairs.length };
+  }
+  function evalMcqCriterion(ci, pairs, threshold, goalContainerId, reteachKey) {
+    var container = document.getElementById(goalContainerId);
+    if (!container) return;
+    var body = container.querySelector('.goal-body');
+    var t = tallyPairs(pairs);
+    if (masteredOnce[ci] || (t.attempted === t.total && t.correct / t.total >= threshold)) {
+      masteredOnce[ci] = true;
+      criteriaChecked[ci] = true;
+      body.innerHTML = masteredBodyHtml();
+    } else if (t.attempted < t.total) {
+      criteriaChecked[ci] = false;
+      body.innerHTML = waitingBodyHtml();
+    } else {
+      criteriaChecked[ci] = false;
+      body.innerHTML = reteachBodyHtml(reteachKey);
+    }
+    syncCriteriaUI();
+  }
+
+  function evaluateMastery() {
+    evalMcqCriterion(0, [['check', 0], ['check', 1], ['check', 2]], 2 / 3, 'goalCheckE', 'context');
+    evalMcqCriterion(3, [['guided', 0], ['guided', 1], ['guided', 2]], 2 / 3, 'goalCheckF', 'independent');
+    evalMcqCriterion(1, [['independent', 3], ['independent', 4]], 1, 'goalCheckG', 'connotation');
+  }
 
   // ---- Exhibit D: Clue Hunt (multi-select evidence chips) ----
   var evidenceSegments = [
@@ -655,6 +721,7 @@
   ];
   var evidenceChipsEl = document.getElementById('evidenceChips');
   var evidenceLocked = false;
+  var evidenceResult = null; // null = not checked yet, true = exact match, false = missed some
   evidenceSegments.forEach(function (seg) {
     var chip = document.createElement('button');
     chip.type = 'button';
@@ -667,8 +734,46 @@
     chip.dataset.isClue = seg.isClue ? '1' : '0';
     evidenceChipsEl.appendChild(chip);
   });
+  function computeEvidenceExact() {
+    var exact = true;
+    evidenceChipsEl.querySelectorAll('.evidence-chip').forEach(function (chip) {
+      var isClue = chip.dataset.isClue === '1';
+      var selected = chip.classList.contains('selected');
+      if (isClue !== selected) exact = false;
+    });
+    return exact;
+  }
+  function evalEvidenceCriterion() {
+    var container = document.getElementById('goalCheckD');
+    if (!container) return;
+    var body = container.querySelector('.goal-body');
+    if (masteredOnce[2] || evidenceResult === true) {
+      masteredOnce[2] = true;
+      criteriaChecked[2] = true;
+      body.innerHTML = masteredBodyHtml();
+    } else if (evidenceResult === null) {
+      criteriaChecked[2] = false;
+      body.innerHTML = waitingBodyHtml();
+    } else {
+      criteriaChecked[2] = false;
+      body.innerHTML = reteachBodyHtml('evidence',
+        '<div class="btn-row"><button type="button" class="ghost" id="evidenceRetry">Reset the chips &amp; try again</button></div>');
+      document.getElementById('evidenceRetry').addEventListener('click', function () {
+        evidenceLocked = false;
+        evidenceResult = null;
+        evidenceChipsEl.querySelectorAll('.evidence-chip').forEach(function (chip) {
+          chip.disabled = false;
+          chip.classList.remove('selected', 'result-clue', 'result-extra');
+        });
+        document.getElementById('evidenceNotes').classList.remove('show');
+        evalEvidenceCriterion();
+      });
+    }
+    syncCriteriaUI();
+  }
   document.getElementById('checkEvidence').addEventListener('click', function () {
     evidenceLocked = true;
+    evidenceResult = computeEvidenceExact();
     evidenceChipsEl.querySelectorAll('.evidence-chip').forEach(function (chip) {
       chip.disabled = true;
       var isClue = chip.dataset.isClue === '1';
@@ -681,6 +786,7 @@
       }
     });
     document.getElementById('evidenceNotes').classList.add('show');
+    evalEvidenceCriterion();
   });
 
   // ---- attempt tracking (for the clue counter + case file summary) ----
@@ -691,6 +797,7 @@
   function recordAttempt(section, idx, correct) {
     attempts.push({ section: section, idx: idx, correct: correct });
     updateClueCounter();
+    evaluateMastery();
   }
   function tally(section) {
     var byIdx = {};
@@ -972,6 +1079,7 @@
     var checkT = tally('check'), guidedT = tally('guided'), indepT = tally('independent'), exitT = tally('exit');
     var r = computeRank();
     var checkedGoals = successCriteria.filter(function (c, i) { return criteriaChecked[i]; }).map(function (c) { return c.tag; });
+    var unmasteredGoals = successCriteria.filter(function (c, i) { return !criteriaChecked[i]; }).map(function (c) { return c.tag; });
     var lines = [
       'CONTEXT CLUES CASE FILE — TEKS 9.2B',
       'Detective: ' + name,
@@ -985,7 +1093,8 @@
       'SOLO CASEWORK: ' + indepT.correct + '/' + indepT.total + ' correct',
       'EXIT TICKET: ' + exitT.correct + '/' + exitT.total + ' correct',
       '',
-      'GOALS CHECKED OFF: ' + (checkedGoals.length ? checkedGoals.join(', ') : '(none yet)'),
+      'GOALS AUTO-MASTERED: ' + (checkedGoals.length ? checkedGoals.join(', ') : '(none yet)'),
+      'STILL NEEDS RETEACH: ' + (unmasteredGoals.length ? unmasteredGoals.join(', ') : '(none — all mastered)'),
       '',
       'REFLECTION — a word context helped with, and why:',
       refl1,
@@ -1041,5 +1150,9 @@
       }
     }
   });
+
+  // Render the initial (all-waiting) Goal Check states now that every item and handler exists.
+  evaluateMastery();
+  evalEvidenceCriterion();
 })();
 </script>
